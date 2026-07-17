@@ -1,8 +1,10 @@
 import "dotenv/config";
-import express from "express";
+import { join } from "node:path";
+import { createApp } from "./app.js";
+import { FileAnalysisRepository } from "./repositories/file-analysis-repository.js";
 
-const app = express();
+const repository = new FileAnalysisRepository(join(process.cwd(), "data", "demo-session", "analysis.json"));
+const app = createApp(repository);
 const port = Number(process.env.PORT ?? 3000);
 
-app.get("/health", (_request, response) => response.json({ status: "ok" }));
 app.listen(port, () => console.log(`Tempo server listening on port ${port}`));
