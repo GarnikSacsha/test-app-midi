@@ -7,5 +7,6 @@
     "rootDir": ".",
     "outDir": "dist/server"
   },
-  "include": ["server/**/*.ts", "shared/**/*.ts"]
+  "include": ["server/**/*.ts", "shared/**/*.ts"],
+  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

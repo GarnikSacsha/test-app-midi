@@ -1,8 +1,10 @@
 # Implemented State
 
-## Scaffold only
+## Shared deterministic contract
 
-This repository currently contains only the Task 1 Node/TypeScript scaffold. It does not yet provide a prepared session, offline analysis pipeline, product API, Gemini feedback, video serving, or completed review interface.
+The repository now defines strict Zod contracts for version-1 analysis sessions and coaching feedback. A deterministic, clearly labelled `fixture` session for the prepared Bach clip lives in `data/demo-session/`; it is not Basic Pitch output. The metadata and analysis artifacts are schema-validated, and Gemini feedback wording has a separately validated fallback shape.
+
+Published overall accuracy is deterministic: it is `round(0.7 × noteAccuracy + 0.3 × timingAccuracy, 1 decimal place)`.
 
 ## Accepted architecture and data flow
 

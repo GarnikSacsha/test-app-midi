@@ -1,0 +1,6 @@
+{
+  "title": "Prelude No. 1 in C major", "composer": "Johann Sebastian Bach", "workNumber": "BWV 846", "performerOrUploader": "Ratigan", "videoUrl": "/media/performance.mp4", "durationSeconds": 35,
+  "analysisMode": "fixture", "timingToleranceMs": 120, "measureOffset": 0, "clipOffsetSeconds": 0, "clipStartSeconds": 0, "clipEndSeconds": 35,
+  "source": { "performancePageUrl": "https://commons.wikimedia.org/wiki/File:JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv", "performanceDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv", "performanceLicense": "CC BY-SA 3.0", "attribution": "Ratigan", "referencePageUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/", "referenceDownloadUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.mid", "referenceLicense": "Public Domain" },
+  "generatedAt": "2026-07-18T00:00:00.000Z", "versions": { "fixture": "1" }
+}
