@@ -1,2 +1,15 @@
-.worktrees/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+analysis/.venv/
+analysis/.pytest_cache/
+analysis/**/__pycache__/
+data/source/*.ogv
+data/source/*.wav
 .superpowers/
+.worktrees/
