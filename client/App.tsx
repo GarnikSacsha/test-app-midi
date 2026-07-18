@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "../shared/session-schema";
 import { isAbortError, loadSession } from "./api/session-api";
+import { ReviewWorkspace } from "./components/ReviewWorkspace";
 
 type View = "overview" | "workspace";
 type FocusTarget = "none" | "overview" | "workspace" | "error";
@@ -43,23 +44,6 @@ function PreparedOverview({ session, onStart, focusOnMount }: { session: Session
         <button className="primary-button" type="button" onClick={onStart}>Start performance review</button>
         <p>{session.metadata.analysisMode === "fixture" ? "This prepared demo uses fixture analysis." : "This prepared demo uses Basic Pitch analysis."}</p>
       </div>
-    </section>
-  </main>;
-}
-
-function WorkspaceShell({ onBack, focusOnMount }: { onBack: () => void; focusOnMount: boolean }) {
-  const headingRef = useTransitionFocus(focusOnMount);
-
-  return <main className="app-shell">
-    <header className="site-header" aria-label="Tempo">
-      <a className="wordmark" href="#workspace">Tempo</a>
-      <span className="header-context">Performance review</span>
-    </header>
-    <section className="workspace-placeholder" id="workspace" aria-labelledby="workspace-title">
-      <p className="eyebrow">Prepared demo</p>
-      <h1 ref={headingRef} id="workspace-title" tabIndex={-1}>Performance workspace ready</h1>
-      <p>Synchronized review is being connected in the next implementation step.</p>
-      <button className="text-button" type="button" onClick={onBack}>Back to prepared session</button>
     </section>
   </main>;
 }
@@ -120,6 +104,6 @@ export function App() {
   if (error) return <UnavailablePanel onRetry={retry} focusOnMount={focusTarget === "error"} />;
   if (session === null) return <main className="app-shell"><p className="loading-state" role="status">Loading prepared session{"\u2026"}</p></main>;
   return view === "workspace"
-    ? <WorkspaceShell focusOnMount={focusTarget === "workspace"} onBack={() => { setFocusTarget("overview"); setView("overview"); }} />
+    ? <ReviewWorkspace focusOnMount={focusTarget === "workspace"} onBack={() => { setFocusTarget("overview"); setView("overview"); }} session={session} />
     : <PreparedOverview focusOnMount={focusTarget === "overview"} onStart={() => { setFocusTarget("workspace"); setView("workspace"); }} session={session} />;
 }

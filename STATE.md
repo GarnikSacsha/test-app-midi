@@ -18,4 +18,6 @@ The client loads the demo session through a typed, schema-validating API boundar
 
 Playback synchronization is kept separate from presentation. `selectPlaybackState` uses only artifact measure and event windows to deterministically select the active measure, active correction, and next correction. `usePerformancePlayer` exposes a stable callback ref for its native video element, synchronizes media lifecycle state across element replacement, supports safe immediate seeking and retrying a failed load, and removes all event listeners on cleanup.
 
+The review workspace mounts one native video player with `preload="metadata"` and the artifact video URL. Its active measure and correction are derived only through `selectPlaybackState(session, currentTime)`; the measure rail and correction action both seek that same player. The rail presents every artifact measure with deterministic error-count and accuracy facts, marking the active measure with `aria-current`. Video failures provide the stable media error and retry through the player hook. When playback ends, the player stays mounted and exposes a small `Performance complete` seam for the later continuous report.
+
 Requirements are owned by [REQ.md](REQ.md), temporary progress by [STATUS.md](STATUS.md), and agent rules by [AGENTS.md](AGENTS.md).

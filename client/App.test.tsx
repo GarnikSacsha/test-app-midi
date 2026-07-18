@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { sessionSchema } from "../shared/session-schema";
 import { App } from "./App";
@@ -22,18 +22,60 @@ describe("App", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Loading prepared session\u2026");
   });
 
-  it("shows the prepared composition and moves focus through the honest workspace shell", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
+  const startReview = async () => {
     const user = userEvent.setup();
     render(<App />);
+    await user.click(await screen.findByRole("button", { name: "Start performance review" }));
+    return { user, video: screen.getByLabelText("Performance video") as HTMLVideoElement };
+  };
 
-    expect(await screen.findByRole("heading", { name: "Prelude No. 1 in C major" })).toBeVisible();
-    expect(screen.getByText("Johann Sebastian Bach")).toBeVisible();
-    expect(screen.getByText("BWV 846")).toBeVisible();
+  const setVideoTime = (video: HTMLVideoElement, time: number, event = "timeupdate") => {
+    Object.defineProperty(video, "currentTime", { configurable: true, writable: true, value: time });
+    act(() => video.dispatchEvent(new Event(event)));
+  };
 
-    await user.click(screen.getByRole("button", { name: "Start performance review" }));
-    expect(screen.getByRole("heading", { name: "Performance workspace ready" })).toHaveFocus();
-    expect(screen.getByText("Synchronized review is being connected in the next implementation step.")).toBeVisible();
+  it("starts the real review workspace and synchronizes a wrong-note correction", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
+    const { video } = await startReview();
+    expect(screen.getByRole("heading", { name: "Performance review" })).toHaveFocus();
+    expect(video).toHaveAttribute("src", fixture.metadata.videoUrl);
+    expect(video).toHaveAttribute("preload", "metadata");
+
+    setVideoTime(video, 11);
+    expect(screen.getByText("Measure 02")).toBeVisible();
+    expect(screen.getByText("Expected note")).toBeVisible();
+    expect(screen.getByText("C4")).toBeVisible();
+    expect(screen.getByText("Played note")).toBeVisible();
+    expect(screen.getByText("C#4")).toBeVisible();
+    expect(screen.getByText("Play C4 instead of C-sharp 4.")).toBeVisible();
+  });
+
+  it("shows a signed timing delta and seeks from measures and corrections", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
+    const { user, video } = await startReview();
+    setVideoTime(video, 20);
+    expect(screen.getByText("+150 ms late")).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Measure 02" }));
+    expect(video.currentTime).toBe(8);
+    expect(screen.getByRole("button", { name: "Review this correction" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Review this correction" }));
+    expect(video.currentTime).toBe(11);
+  });
+
+  it("shows media recovery, back navigation, and an ended completion seam without unmounting video", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
+    const { user, video } = await startReview();
+    const load = vi.fn();
+    Object.defineProperty(video, "load", { configurable: true, value: load });
+    act(() => video.dispatchEvent(new Event("error")));
+    expect(screen.getByText("The performance video could not be loaded.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Retry video" }));
+    expect(load).toHaveBeenCalledOnce();
+
+    setVideoTime(video, 35, "ended");
+    expect(screen.getByText("Performance complete")).toBeVisible();
+    expect(screen.getByLabelText("Performance video")).toBe(video);
 
     await user.click(screen.getByRole("button", { name: "Back to prepared session" }));
     expect(screen.getByRole("heading", { name: "Prelude No. 1 in C major" })).toHaveFocus();
