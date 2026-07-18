@@ -18,6 +18,7 @@ dependencies = [
 tempo-preflight = "piano_analysis.cli:preflight"
 tempo-prepare-demo = "piano_analysis.cli:prepare_demo"
 tempo-analyze = "piano_analysis.cli:analyze"
+tempo-reconstruct-reference = "piano_analysis.cli:reconstruct_reference"
 
 [project.optional-dependencies]
 dev = ["pytest==9.1.1"]

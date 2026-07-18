@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Gemini timeout fix on 2026-07-19: 73 Vitest tests in 11 files passed; TypeScript typecheck passed; and the production client/server build passed. The new 52-second friend performance was remuxed losslessly to browser-ready H.264/AAC MP4 as `public/media/friend-performance.mp4`; candidate transcription proves it is not the existing Bach BWV 846 reference, so it is staged but not yet connected to the deterministic session. A balanced Basic Pitch pass (`onset=0.30`, `frame=0.15`) produced a valid 347-note, 51.58-second performance transcription at `public/media/friend-performance-transcribed.mid`.
+Friend-video demo quality gate on 2026-07-19: 44 Python tests passed; 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; and the Playwright synchronized review/report scenario passed. The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings.
 
 ## Completed
 
@@ -16,12 +16,12 @@ Task 14 added an isolated stable unit-test session, bounded Gemini representativ
 
 ## Current
 
-The local MVP and handoff package are complete. Gemini structured generation now has a 25-second timeout, matching observed response latency while retaining cancellation and fallback behavior. A friend-provided performance video is staged for the replacement demo session, but its matching reference score has not yet been identified.
+The friend-provided video now drives the complete prepared session, synchronized corrections, measure rail, deterministic final report, and Gemini-or-fallback coaching. The UI discloses that the score-like reference was reconstructed from the recording and should be interpreted as an MVP estimate.
 
 ## Next
 
-Identify the friend performance's piece and obtain its matching reference MIDI, regenerate the deterministic session against `public/media/friend-performance.mp4`, verify synchronization, then deploy and confirm the public Gemini response reports `source: "gemini"`.
+Deploy the completed main branch, verify the public video/session/range responses and full browser flow, then record the submission walkthrough.
 
 ## Blockers
 
-The title or matching MIDI for the friend-provided performance is required before the new video can replace the current session without fabricating note and measure results.
+None for the technical-test scope. A score-authoritative product would still require the original MusicXML or MIDI instead of the disclosed reconstructed reference.

@@ -6,4 +6,4 @@ The demo tells one narrow story. A learner opens one prepared video, starts revi
 
 This MVP is intentionally one-video and offline-analysis only. It demonstrates credible analysis and review without claiming arbitrary uploads, live capture, universal transcription accuracy, accounts, or a production processing system. Requirements are in [REQ.md](REQ.md); implemented facts are in [STATE.md](STATE.md).
 
-The shipped demonstration uses a licensed 2004 Wikimedia Commons recording whose very low 160×112, 131 kbps source materially limits Audio-to-MIDI quality. The generated corrections remain real and reproducible; the product presents that limitation honestly and does not hand-edit or synthesize favorable analysis events.
+The shipped demonstration uses a 52-second performer-provided vertical piano video with permission. Because the original score file was unavailable, the reference MIDI is reconstructed deterministically from reliable Basic Pitch detections and quantized to a fixed 152 BPM grid. The product discloses that limitation and presents the resulting metrics as an MVP estimate rather than score-authoritative grading.

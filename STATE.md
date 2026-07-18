@@ -2,7 +2,7 @@
 
 ## Shared deterministic contract
 
-The repository defines strict Zod contracts for version-1 analysis sessions and coaching feedback. `data/demo-session/` now contains real Basic Pitch output for the prepared Bach clip, the downloaded public-domain reference MIDI, checksums, documented thresholds/calibration, and strict generated analysis. Gemini feedback wording has a separately validated fallback shape.
+The repository defines strict Zod contracts for version-1 analysis sessions and coaching feedback. `data/demo-session/` now contains real Basic Pitch output for the performer-provided clip, a deterministic fixed-grid reference reconstructed from the reliable detections, checksums, documented thresholds/calibration, and strict generated analysis. Gemini feedback wording has a separately validated fallback shape.
 
 Published overall accuracy is deterministic: it is `round(0.7 × noteAccuracy + 0.3 × timingAccuracy, 1 decimal place)`.
 
@@ -30,7 +30,7 @@ The Python package normalizes all MIDI instruments into immutable note events, p
 
 The installed `tempo-analyze` command runs preflight, normalized WAV extraction, Basic Pitch transcription, alignment, classification, scoring, schema validation, and atomic artifact output. Supplying `--transcribed-midi` skips inference without skipping any deterministic stage; this is used by the stable integration snapshot. Transcribed MIDI is also validated before atomically replacing the previous artifact.
 
-`tempo-prepare-demo` downloads only the fixed Wikimedia Commons performance and Mutopia reference URLs, writes both atomically, prepares a 35-second H.264/AAC MP4 with bundled FFmpeg, records SHA-256 checksums, and preserves previous assets on failure. The source recording is exceptionally low bitrate/resolution, so the real Basic Pitch result is intentionally presented as an MVP limitation rather than being hand-corrected or supplemented with synthetic events.
+The deployed demo uses `friend-performance.mp4`, its 347-note Basic Pitch transcription, and a reproducible 344-note reference reconstructed by filtering weak detections and quantizing retained notes to quarter-beat positions at 152 BPM. The comparison produces deterministic wrong, missing, extra, early, and late events without hand-editing individual corrections. The final report explicitly discloses that this reconstructed reference is an MVP estimate. The earlier `tempo-prepare-demo` command remains available only as a legacy licensed-source preparation utility.
 
 The browser smoke test runs the real Vite/Express application, starts the prepared review, seeks a correction, dispatches completion on the mounted video, and verifies the continuous metrics and AI Coach report. Unit tests use a small schema-valid session independent of the real generated artifact, while the schema suite separately validates every committed production artifact.
 

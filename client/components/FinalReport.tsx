@@ -22,6 +22,7 @@ const selectStrongestIssue = (events: AnalysisEvent[]): IssueGroup | null => {
 
 export function FinalReport({ session, feedback, onReviewMeasure }: { session: Session; feedback: FeedbackResponse | null; onReviewMeasure: (measure: number) => void }) {
   const strongest = selectStrongestIssue(session.events);
+  const usesReconstructedReference = session.metadata.source.referenceLicense.toLowerCase().includes("reconstructed");
   return <section className="final-report" aria-labelledby="final-report-title">
     <p className="eyebrow">Performance complete</p><h2 id="final-report-title">Your review</h2>
     <dl className="report-metrics">
@@ -30,6 +31,7 @@ export function FinalReport({ session, feedback, onReviewMeasure }: { session: S
       <div><dt>Timing accuracy</dt><dd>{session.summary.timingAccuracy}%</dd></div>
       <div><dt>Total errors</dt><dd>{session.summary.totalErrors}</dd></div>
     </dl>
+    {usesReconstructedReference && <p className="coach-source">MVP transparency: the reference MIDI was reconstructed from the supplied recording and quantized to a fixed beat grid.</p>}
     <div className="report-facts"><div><h3>Problematic measures</h3><p>{session.summary.problematicMeasures.map(measureLabel).join(", ") || "None"}</p></div><div><h3>Strongest recurring issue</h3><p>{strongest ? `${issueLabel[strongest.type]} · ${strongest.count} ${strongest.count === 1 ? "occurrence" : "occurrences"} · ${strongest.measures.sort((left, right) => left - right).map(measureLabel).join(", ")}` : "No annotated issues"}</p></div></div>
     <div className="report-actions">{session.summary.problematicMeasures.map((measure) => <button className="text-button" key={measure} type="button" onClick={() => onReviewMeasure(measure)}>Review measure {String(measure).padStart(2, "0")}</button>)}</div>
     <section className="coach-report" aria-labelledby="coach-title"><p className="eyebrow">AI Coach</p><h3 id="coach-title">{feedback?.headline ?? "Guidance is on the way"}</h3>

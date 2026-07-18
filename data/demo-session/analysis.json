@@ -2,1097 +2,649 @@
   "schemaVersion": 1,
   "id": "demo",
   "metadata": {
-    "title": "Prelude No. 1 in C major",
-    "composer": "Johann Sebastian Bach",
-    "workNumber": "BWV 846",
-    "performerOrUploader": "Ratigan",
-    "videoUrl": "/media/performance.mp4",
-    "durationSeconds": 35.0,
+    "title": "Piano performance study",
+    "composer": "Performer-provided recording",
+    "workNumber": "Technical demo",
+    "performerOrUploader": "Private performer",
+    "videoUrl": "/media/friend-performance.mp4",
+    "durationSeconds": 52.07,
     "analysisMode": "basic-pitch",
-    "timingToleranceMs": 120,
+    "timingToleranceMs": 45,
     "measureOffset": 0,
-    "clipOffsetSeconds": 0.15,
-    "tempoScaleOverride": 1.231527093596059,
+    "clipOffsetSeconds": 0.0,
+    "tempoScaleOverride": 1.0,
     "clipStartSeconds": 0.0,
-    "clipEndSeconds": 35.0,
+    "clipEndSeconds": 52.07,
     "source": {
-      "performancePageUrl": "https://commons.wikimedia.org/wiki/File:JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv",
-      "performanceDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv",
-      "performanceLicense": "CC BY-SA 3.0",
-      "attribution": "Ratigan; original recording dated 2004-07-24",
-      "referencePageUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/",
-      "referenceDownloadUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.mid",
-      "referenceLicense": "Public Domain"
+      "performancePageUrl": "https://test-app-midi-production.up.railway.app/media/friend-performance.mp4",
+      "performanceDownloadUrl": "https://test-app-midi-production.up.railway.app/media/friend-performance.mp4",
+      "performanceLicense": "Used with performer permission for this technical demonstration",
+      "attribution": "Private performer; recording supplied by the project author with permission",
+      "referencePageUrl": "https://test-app-midi-production.up.railway.app/media/friend-performance-reference.mid",
+      "referenceDownloadUrl": "https://test-app-midi-production.up.railway.app/media/friend-performance-reference.mid",
+      "referenceLicense": "Project demo reference reconstructed from the supplied performance"
     },
-    "generatedAt": "2026-07-18T15:44:13.480990Z",
+    "generatedAt": "2026-07-18T22:45:50.156277Z",
     "versions": {
       "pipeline": "1",
       "basicPitch": "0.4.0",
       "prettyMidi": "0.2.11",
       "imageioFfmpeg": "0.6.0",
-      "calibration": "full-reference-duration / licensed-source-duration; first detected onset 0.15s",
-      "inferenceThresholds": "onset=0.4; frame=0.25; frequency=40-900Hz",
-      "performanceSourceSha256": "b0144ec339a05642371ebfcc06ca449a876e2deea9cb3f27a976ab5b70e11dc4",
-      "referenceMidiSha256": "874e07d0479542971bfceaf420d6117da8d602d89d26eea4610e7dd1ef58bf26",
-      "preparedVideoSha256": "3ea631c51f839d66db6319f15dd8bc7ff9f67cf735bd46957516fc1087fcb390"
+      "calibration": "152 BPM fixed-grid reference reconstructed from reliable performance detections",
+      "inferenceThresholds": "onset=0.30; frame=0.15; frequency=40-1200Hz; reference minimum velocity=18; quarter-beat quantization",
+      "performanceSourceSha256": "e6a0c79f8a1e8e9c2a3ce65ebf19deef520797653d505b8c12ec5b5b73216c8d",
+      "transcribedMidiSha256": "15119932b269c78408462aecd358763dd5678220eb6ad0174d7157ec6257759b",
+      "referenceMidiSha256": "43a0afbffe20dea471a7401cf0226241fe38e1eb62fd723d9fdae7e01bdab5ee"
     }
   },
   "summary": {
-    "overallAccuracy": 8.6,
-    "noteAccuracy": 0.0,
-    "timingAccuracy": 28.6,
-    "totalErrors": 226,
+    "overallAccuracy": 94.4,
+    "noteAccuracy": 93.7,
+    "timingAccuracy": 96.1,
+    "totalErrors": 35,
     "problematicMeasures": [
       1,
-      2,
-      3,
-      4,
-      5,
       6,
-      7,
       8,
-      9,
-      10,
-      11
+      11,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      25,
+      26,
+      28,
+      30,
+      31
     ]
   },
   "measures": [
     {
       "number": 1,
       "startTime": 0.0,
-      "endTime": 3.398,
-      "accuracy": 0.0,
-      "errorCount": 24
+      "endTime": 1.579,
+      "accuracy": 83.3,
+      "errorCount": 2
     },
     {
       "number": 2,
-      "startTime": 3.398,
-      "endTime": 6.646,
-      "accuracy": 0.0,
-      "errorCount": 22
+      "startTime": 1.579,
+      "endTime": 3.158,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 3,
-      "startTime": 6.646,
-      "endTime": 9.894,
-      "accuracy": 6.2,
-      "errorCount": 15
+      "startTime": 3.158,
+      "endTime": 4.737,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 4,
-      "startTime": 9.894,
-      "endTime": 13.142,
-      "accuracy": 0.0,
-      "errorCount": 19
+      "startTime": 4.737,
+      "endTime": 6.316,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 5,
-      "startTime": 13.142,
-      "endTime": 16.39,
-      "accuracy": 0.0,
-      "errorCount": 28
+      "startTime": 6.316,
+      "endTime": 7.895,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 6,
-      "startTime": 16.39,
-      "endTime": 19.638,
-      "accuracy": 0.0,
-      "errorCount": 28
+      "startTime": 7.895,
+      "endTime": 9.474,
+      "accuracy": 50.0,
+      "errorCount": 1
     },
     {
       "number": 7,
-      "startTime": 19.638,
-      "endTime": 22.886,
-      "accuracy": 0.0,
-      "errorCount": 20
+      "startTime": 9.474,
+      "endTime": 11.053,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 8,
-      "startTime": 22.886,
-      "endTime": 26.134,
-      "accuracy": 0.0,
-      "errorCount": 26
+      "startTime": 11.053,
+      "endTime": 12.632,
+      "accuracy": 60.0,
+      "errorCount": 6
     },
     {
       "number": 9,
-      "startTime": 26.134,
-      "endTime": 29.382,
-      "accuracy": 0.0,
-      "errorCount": 16
+      "startTime": 12.632,
+      "endTime": 14.21,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 10,
-      "startTime": 29.382,
-      "endTime": 32.63,
-      "accuracy": 0.0,
-      "errorCount": 16
+      "startTime": 14.21,
+      "endTime": 15.789,
+      "accuracy": 100.0,
+      "errorCount": 0
     },
     {
       "number": 11,
-      "startTime": 32.63,
-      "endTime": 35.0,
-      "accuracy": 0.0,
-      "errorCount": 12
+      "startTime": 15.789,
+      "endTime": 17.368,
+      "accuracy": 83.3,
+      "errorCount": 2
+    },
+    {
+      "number": 12,
+      "startTime": 17.368,
+      "endTime": 18.947,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 13,
+      "startTime": 18.947,
+      "endTime": 20.526,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 14,
+      "startTime": 20.526,
+      "endTime": 22.105,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 15,
+      "startTime": 22.105,
+      "endTime": 23.684,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 16,
+      "startTime": 23.684,
+      "endTime": 25.263,
+      "accuracy": 90.9,
+      "errorCount": 2
+    },
+    {
+      "number": 17,
+      "startTime": 25.263,
+      "endTime": 26.842,
+      "accuracy": 93.8,
+      "errorCount": 1
+    },
+    {
+      "number": 18,
+      "startTime": 26.842,
+      "endTime": 28.421,
+      "accuracy": 80.0,
+      "errorCount": 4
+    },
+    {
+      "number": 19,
+      "startTime": 28.421,
+      "endTime": 30.0,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 20,
+      "startTime": 30.0,
+      "endTime": 31.579,
+      "accuracy": 75.0,
+      "errorCount": 2
+    },
+    {
+      "number": 21,
+      "startTime": 31.579,
+      "endTime": 33.158,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 22,
+      "startTime": 33.158,
+      "endTime": 34.737,
+      "accuracy": 85.7,
+      "errorCount": 2
+    },
+    {
+      "number": 23,
+      "startTime": 34.737,
+      "endTime": 36.316,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 24,
+      "startTime": 36.316,
+      "endTime": 37.895,
+      "accuracy": 63.6,
+      "errorCount": 4
+    },
+    {
+      "number": 25,
+      "startTime": 37.895,
+      "endTime": 39.474,
+      "accuracy": 90.9,
+      "errorCount": 2
+    },
+    {
+      "number": 26,
+      "startTime": 39.474,
+      "endTime": 41.053,
+      "accuracy": 93.3,
+      "errorCount": 1
+    },
+    {
+      "number": 27,
+      "startTime": 41.053,
+      "endTime": 42.631,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 28,
+      "startTime": 42.631,
+      "endTime": 44.21,
+      "accuracy": 87.5,
+      "errorCount": 2
+    },
+    {
+      "number": 29,
+      "startTime": 44.21,
+      "endTime": 45.789,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 30,
+      "startTime": 45.789,
+      "endTime": 47.368,
+      "accuracy": 85.7,
+      "errorCount": 2
+    },
+    {
+      "number": 31,
+      "startTime": 47.368,
+      "endTime": 48.947,
+      "accuracy": 75.0,
+      "errorCount": 2
+    },
+    {
+      "number": 32,
+      "startTime": 48.947,
+      "endTime": 50.526,
+      "accuracy": 100.0,
+      "errorCount": 0
+    },
+    {
+      "number": 33,
+      "startTime": 50.526,
+      "endTime": 52.07,
+      "accuracy": 100.0,
+      "errorCount": 0
     }
   ],
   "events": [
     {
       "id": "event-001",
-      "type": "wrong_note",
-      "videoTime": 0.15,
-      "windowEnd": 0.65,
+      "type": "extra_note",
+      "videoTime": 1.243,
+      "windowEnd": 1.743,
       "measure": 1,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
+      "expected": null,
       "actual": {
-        "midi": 61,
-        "name": "C#4"
+        "midi": 51,
+        "name": "D#3"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "C#4 was played instead of C4."
+      "explanation": "D#3 was played without a matching reference note."
     },
     {
       "id": "event-002",
-      "type": "wrong_note",
-      "videoTime": 0.353,
-      "windowEnd": 0.853,
+      "type": "missing_note",
+      "videoTime": 1.285,
+      "windowEnd": 1.785,
       "measure": 1,
       "expected": {
-        "midi": 64,
-        "name": "E4"
+        "midi": 51,
+        "name": "D#3"
       },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
+      "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "F#4 was played instead of E4."
+      "explanation": "The expected D#3 was not played."
     },
     {
       "id": "event-003",
-      "type": "extra_note",
-      "videoTime": 0.511,
-      "windowEnd": 1.011,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
+      "type": "timing_early",
+      "videoTime": 8.586,
+      "windowEnd": 9.086,
+      "measure": 6,
+      "expected": {
+        "midi": 77,
+        "name": "F5"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played without a matching reference note."
+      "actual": {
+        "midi": 77,
+        "name": "F5"
+      },
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "F5 was played 47 ms early."
     },
     {
       "id": "event-004",
-      "type": "wrong_note",
-      "videoTime": 0.556,
-      "windowEnd": 1.056,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 11.151,
+      "windowEnd": 11.651,
+      "measure": 8,
       "expected": {
-        "midi": 67,
-        "name": "G4"
+        "midi": 45,
+        "name": "A2"
       },
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 45,
+        "name": "A2"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of G4."
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "A2 was played 47 ms early."
     },
     {
       "id": "event-005",
-      "type": "wrong_note",
-      "videoTime": 0.759,
-      "windowEnd": 1.259,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 11.151,
+      "windowEnd": 11.651,
+      "measure": 8,
       "expected": {
-        "midi": 72,
-        "name": "C5"
+        "midi": 82,
+        "name": "A#5"
       },
       "actual": {
-        "midi": 78,
-        "name": "F#5"
+        "midi": 82,
+        "name": "A#5"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of C5."
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "A#5 was played 47 ms early."
     },
     {
       "id": "event-006",
-      "type": "wrong_note",
-      "videoTime": 0.962,
-      "windowEnd": 1.462,
-      "measure": 1,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
+      "type": "extra_note",
+      "videoTime": 11.802,
+      "windowEnd": 12.302,
+      "measure": 8,
+      "expected": null,
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 45,
+        "name": "A2"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "F#4 was played instead of E5."
+      "explanation": "A2 was played without a matching reference note."
     },
     {
       "id": "event-007",
-      "type": "wrong_note",
-      "videoTime": 1.165,
-      "windowEnd": 1.665,
-      "measure": 1,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
+      "type": "extra_note",
+      "videoTime": 11.802,
+      "windowEnd": 12.302,
+      "measure": 8,
+      "expected": null,
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 84,
+        "name": "C6"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "F#4 was played instead of G4."
+      "explanation": "C6 was played without a matching reference note."
     },
     {
       "id": "event-008",
-      "type": "wrong_note",
-      "videoTime": 1.368,
-      "windowEnd": 1.868,
-      "measure": 1,
+      "type": "missing_note",
+      "videoTime": 11.844,
+      "windowEnd": 12.344,
+      "measure": 8,
       "expected": {
-        "midi": 72,
-        "name": "C5"
+        "midi": 45,
+        "name": "A2"
       },
-      "actual": {
-        "midi": 59,
-        "name": "B3"
-      },
+      "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B3 was played instead of C5."
+      "explanation": "The expected A2 was not played."
     },
     {
       "id": "event-009",
-      "type": "extra_note",
-      "videoTime": 1.464,
-      "windowEnd": 1.964,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
+      "type": "missing_note",
+      "videoTime": 11.844,
+      "windowEnd": 12.344,
+      "measure": 8,
+      "expected": {
+        "midi": 84,
+        "name": "C6"
       },
+      "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
+      "explanation": "The expected C6 was not played."
     },
     {
       "id": "event-010",
-      "type": "wrong_note",
-      "videoTime": 1.571,
-      "windowEnd": 2.071,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 15.789,
+      "windowEnd": 16.289,
+      "measure": 11,
       "expected": {
-        "midi": 76,
-        "name": "E5"
+        "midi": 79,
+        "name": "G5"
       },
       "actual": {
-        "midi": 63,
-        "name": "D#4"
+        "midi": 79,
+        "name": "G5"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of E5."
+      "timingDeltaMs": -49,
+      "severity": "low",
+      "explanation": "G5 was played 49 ms early."
     },
     {
       "id": "event-011",
-      "type": "wrong_note",
-      "videoTime": 1.774,
-      "windowEnd": 2.274,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 15.987,
+      "windowEnd": 16.487,
+      "measure": 11,
       "expected": {
-        "midi": 60,
-        "name": "C4"
+        "midi": 53,
+        "name": "F3"
       },
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 53,
+        "name": "F3"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of C4."
+      "timingDeltaMs": -48,
+      "severity": "low",
+      "explanation": "F3 was played 48 ms early."
     },
     {
       "id": "event-012",
-      "type": "extra_note",
-      "videoTime": 1.868,
-      "windowEnd": 2.368,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
+      "type": "timing_early",
+      "videoTime": 24.178,
+      "windowEnd": 24.678,
+      "measure": 16,
+      "expected": {
+        "midi": 53,
+        "name": "F3"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
+      "actual": {
+        "midi": 53,
+        "name": "F3"
+      },
+      "timingDeltaMs": -48,
+      "severity": "low",
+      "explanation": "F3 was played 48 ms early."
     },
     {
       "id": "event-013",
-      "type": "wrong_note",
-      "videoTime": 1.977,
-      "windowEnd": 2.477,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 24.178,
+      "windowEnd": 24.678,
+      "measure": 16,
       "expected": {
-        "midi": 64,
-        "name": "E4"
+        "midi": 79,
+        "name": "G5"
       },
       "actual": {
-        "midi": 71,
-        "name": "B4"
+        "midi": 79,
+        "name": "G5"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of E4."
+      "timingDeltaMs": -48,
+      "severity": "low",
+      "explanation": "G5 was played 48 ms early."
     },
     {
       "id": "event-014",
-      "type": "wrong_note",
-      "videoTime": 2.18,
-      "windowEnd": 2.68,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 26.546,
+      "windowEnd": 27.046,
+      "measure": 17,
       "expected": {
-        "midi": 67,
-        "name": "G4"
+        "midi": 81,
+        "name": "A5"
       },
       "actual": {
-        "midi": 75,
-        "name": "D#5"
+        "midi": 81,
+        "name": "A5"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of G4."
+      "timingDeltaMs": -46,
+      "severity": "low",
+      "explanation": "A5 was played 46 ms early."
     },
     {
       "id": "event-015",
-      "type": "wrong_note",
-      "videoTime": 2.383,
-      "windowEnd": 2.883,
-      "measure": 1,
+      "type": "timing_early",
+      "videoTime": 27.138,
+      "windowEnd": 27.638,
+      "measure": 18,
       "expected": {
-        "midi": 72,
-        "name": "C5"
+        "midi": 62,
+        "name": "D4"
       },
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 62,
+        "name": "D4"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of C5."
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "D4 was played 47 ms early."
     },
     {
       "id": "event-016",
-      "type": "extra_note",
-      "videoTime": 2.416,
-      "windowEnd": 2.916,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
+      "type": "timing_early",
+      "videoTime": 27.928,
+      "windowEnd": 28.428,
+      "measure": 18,
+      "expected": {
+        "midi": 40,
+        "name": "E2"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
+      "actual": {
+        "midi": 40,
+        "name": "E2"
+      },
+      "timingDeltaMs": -46,
+      "severity": "low",
+      "explanation": "E2 was played 46 ms early."
     },
     {
       "id": "event-017",
-      "type": "wrong_note",
-      "videoTime": 2.586,
-      "windowEnd": 3.086,
-      "measure": 1,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
+      "type": "extra_note",
+      "videoTime": 27.986,
+      "windowEnd": 28.486,
+      "measure": 18,
+      "expected": null,
       "actual": {
-        "midi": 71,
-        "name": "B4"
+        "midi": 82,
+        "name": "A#5"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played instead of E5."
+      "explanation": "A#5 was played without a matching reference note."
     },
     {
       "id": "event-018",
-      "type": "extra_note",
-      "videoTime": 2.752,
-      "windowEnd": 3.252,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
+      "type": "missing_note",
+      "videoTime": 28.028,
+      "windowEnd": 28.528,
+      "measure": 18,
+      "expected": {
+        "midi": 82,
+        "name": "A#5"
       },
+      "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
+      "explanation": "The expected A#5 was not played."
     },
     {
       "id": "event-019",
-      "type": "wrong_note",
-      "videoTime": 2.789,
-      "windowEnd": 3.289,
-      "measure": 1,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
+      "type": "extra_note",
+      "videoTime": 30.948,
+      "windowEnd": 31.448,
+      "measure": 20,
+      "expected": null,
       "actual": {
-        "midi": 75,
-        "name": "D#5"
+        "midi": 82,
+        "name": "A#5"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "D#5 was played instead of G4."
+      "explanation": "A#5 was played without a matching reference note."
     },
     {
       "id": "event-020",
-      "type": "extra_note",
-      "videoTime": 2.95,
-      "windowEnd": 3.45,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
+      "type": "missing_note",
+      "videoTime": 30.989,
+      "windowEnd": 31.489,
+      "measure": 20,
+      "expected": {
+        "midi": 82,
+        "name": "A#5"
       },
+      "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
+      "explanation": "The expected A#5 was not played."
     },
     {
       "id": "event-021",
-      "type": "wrong_note",
-      "videoTime": 2.992,
-      "windowEnd": 3.492,
-      "measure": 1,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
+      "type": "extra_note",
+      "videoTime": 34.527,
+      "windowEnd": 35.027,
+      "measure": 22,
+      "expected": null,
       "actual": {
-        "midi": 63,
-        "name": "D#4"
+        "midi": 74,
+        "name": "D5"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "D#4 was played instead of C5."
+      "explanation": "D5 was played without a matching reference note."
     },
     {
       "id": "event-022",
-      "type": "wrong_note",
-      "videoTime": 3.195,
-      "windowEnd": 3.695,
-      "measure": 1,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of E5."
-    },
-    {
-      "id": "event-023",
-      "type": "extra_note",
-      "videoTime": 3.357,
-      "windowEnd": 3.857,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-024",
-      "type": "extra_note",
-      "videoTime": 3.368,
-      "windowEnd": 3.868,
-      "measure": 1,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-025",
-      "type": "wrong_note",
-      "videoTime": 3.398,
-      "windowEnd": 3.898,
-      "measure": 2,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of C4."
-    },
-    {
-      "id": "event-026",
-      "type": "wrong_note",
-      "videoTime": 3.601,
-      "windowEnd": 4.101,
-      "measure": 2,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of D4."
-    },
-    {
-      "id": "event-027",
-      "type": "extra_note",
-      "videoTime": 3.739,
-      "windowEnd": 4.239,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-028",
-      "type": "wrong_note",
-      "videoTime": 3.804,
-      "windowEnd": 4.304,
-      "measure": 2,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of A4."
-    },
-    {
-      "id": "event-029",
-      "type": "extra_note",
-      "videoTime": 3.948,
-      "windowEnd": 4.448,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-030",
-      "type": "wrong_note",
-      "videoTime": 4.007,
-      "windowEnd": 4.507,
-      "measure": 2,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of D5."
-    },
-    {
-      "id": "event-031",
-      "type": "extra_note",
-      "videoTime": 4.125,
-      "windowEnd": 4.625,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-032",
-      "type": "wrong_note",
-      "videoTime": 4.21,
-      "windowEnd": 4.71,
-      "measure": 2,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of F5."
-    },
-    {
-      "id": "event-033",
-      "type": "wrong_note",
-      "videoTime": 4.413,
-      "windowEnd": 4.913,
-      "measure": 2,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of A4."
-    },
-    {
-      "id": "event-034",
-      "type": "extra_note",
-      "videoTime": 4.495,
-      "windowEnd": 4.995,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-035",
-      "type": "extra_note",
-      "videoTime": 4.507,
-      "windowEnd": 5.007,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-036",
-      "type": "wrong_note",
-      "videoTime": 4.616,
-      "windowEnd": 5.116,
-      "measure": 2,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of D5."
-    },
-    {
-      "id": "event-037",
-      "type": "wrong_note",
-      "videoTime": 4.819,
-      "windowEnd": 5.319,
-      "measure": 2,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of F5."
-    },
-    {
-      "id": "event-038",
-      "type": "wrong_note",
-      "videoTime": 5.022,
-      "windowEnd": 5.522,
-      "measure": 2,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B3 was played instead of C4."
-    },
-    {
-      "id": "event-039",
-      "type": "wrong_note",
-      "videoTime": 5.225,
-      "windowEnd": 5.725,
-      "measure": 2,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of D4."
-    },
-    {
-      "id": "event-040",
-      "type": "wrong_note",
-      "videoTime": 5.428,
-      "windowEnd": 5.928,
-      "measure": 2,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of A4."
-    },
-    {
-      "id": "event-041",
-      "type": "wrong_note",
-      "videoTime": 5.631,
-      "windowEnd": 6.131,
-      "measure": 2,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of D5."
-    },
-    {
-      "id": "event-042",
-      "type": "wrong_note",
-      "videoTime": 5.834,
-      "windowEnd": 6.334,
-      "measure": 2,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of F5."
-    },
-    {
-      "id": "event-043",
-      "type": "wrong_note",
-      "videoTime": 6.037,
-      "windowEnd": 6.537,
-      "measure": 2,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of A4."
-    },
-    {
-      "id": "event-044",
-      "type": "wrong_note",
-      "videoTime": 6.24,
-      "windowEnd": 6.74,
-      "measure": 2,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of D5."
-    },
-    {
-      "id": "event-045",
-      "type": "wrong_note",
-      "videoTime": 6.443,
-      "windowEnd": 6.943,
-      "measure": 2,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of F5."
-    },
-    {
-      "id": "event-046",
-      "type": "extra_note",
-      "videoTime": 6.598,
-      "windowEnd": 7.098,
-      "measure": 2,
-      "expected": null,
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-047",
       "type": "missing_note",
-      "videoTime": 6.849,
-      "windowEnd": 7.349,
-      "measure": 3,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-048",
-      "type": "wrong_note",
-      "videoTime": 7.052,
-      "windowEnd": 7.552,
-      "measure": 3,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of G4."
-    },
-    {
-      "id": "event-049",
-      "type": "wrong_note",
-      "videoTime": 7.255,
-      "windowEnd": 7.755,
-      "measure": 3,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 75,
-        "name": "D#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#5 was played instead of D5."
-    },
-    {
-      "id": "event-050",
-      "type": "missing_note",
-      "videoTime": 7.458,
-      "windowEnd": 7.958,
-      "measure": 3,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected F5 was not played."
-    },
-    {
-      "id": "event-051",
-      "type": "wrong_note",
-      "videoTime": 7.661,
-      "windowEnd": 8.161,
-      "measure": 3,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of G4."
-    },
-    {
-      "id": "event-052",
-      "type": "wrong_note",
-      "videoTime": 7.864,
-      "windowEnd": 8.364,
-      "measure": 3,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of D5."
-    },
-    {
-      "id": "event-053",
-      "type": "missing_note",
-      "videoTime": 8.067,
-      "windowEnd": 8.567,
-      "measure": 3,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected F5 was not played."
-    },
-    {
-      "id": "event-054",
-      "type": "missing_note",
-      "videoTime": 8.27,
-      "windowEnd": 8.77,
-      "measure": 3,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B3 was not played."
-    },
-    {
-      "id": "event-055",
-      "type": "missing_note",
-      "videoTime": 8.473,
-      "windowEnd": 8.973,
-      "measure": 3,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-056",
-      "type": "wrong_note",
-      "videoTime": 8.676,
-      "windowEnd": 9.176,
-      "measure": 3,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of G4."
-    },
-    {
-      "id": "event-057",
-      "type": "missing_note",
-      "videoTime": 8.879,
-      "windowEnd": 9.379,
-      "measure": 3,
+      "videoTime": 34.545,
+      "windowEnd": 35.045,
+      "measure": 22,
       "expected": {
         "midi": 74,
         "name": "D5"
@@ -1103,1406 +655,203 @@
       "explanation": "The expected D5 was not played."
     },
     {
-      "id": "event-058",
-      "type": "wrong_note",
-      "videoTime": 9.082,
-      "windowEnd": 9.582,
-      "measure": 3,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of F5."
-    },
-    {
-      "id": "event-059",
-      "type": "wrong_note",
-      "videoTime": 9.285,
-      "windowEnd": 9.785,
-      "measure": 3,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of G4."
-    },
-    {
-      "id": "event-060",
-      "type": "wrong_note",
-      "videoTime": 9.488,
-      "windowEnd": 9.988,
-      "measure": 3,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of D5."
-    },
-    {
-      "id": "event-061",
-      "type": "wrong_note",
-      "videoTime": 9.691,
-      "windowEnd": 10.191,
-      "measure": 3,
-      "expected": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of F5."
-    },
-    {
-      "id": "event-062",
-      "type": "missing_note",
-      "videoTime": 9.894,
-      "windowEnd": 10.394,
-      "measure": 4,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C4 was not played."
-    },
-    {
-      "id": "event-063",
-      "type": "wrong_note",
-      "videoTime": 10.097,
-      "windowEnd": 10.597,
-      "measure": 4,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": {
-        "midi": 68,
-        "name": "G#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#4 was played instead of E4."
-    },
-    {
-      "id": "event-064",
-      "type": "missing_note",
-      "videoTime": 10.3,
-      "windowEnd": 10.8,
-      "measure": 4,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-065",
-      "type": "missing_note",
-      "videoTime": 10.503,
-      "windowEnd": 11.003,
-      "measure": 4,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-066",
-      "type": "wrong_note",
-      "videoTime": 10.706,
-      "windowEnd": 11.206,
-      "measure": 4,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of E5."
-    },
-    {
-      "id": "event-067",
-      "type": "wrong_note",
-      "videoTime": 10.909,
-      "windowEnd": 11.409,
-      "measure": 4,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of G4."
-    },
-    {
-      "id": "event-068",
-      "type": "wrong_note",
-      "videoTime": 11.112,
-      "windowEnd": 11.612,
-      "measure": 4,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of C5."
-    },
-    {
-      "id": "event-069",
-      "type": "wrong_note",
-      "videoTime": 11.315,
-      "windowEnd": 11.815,
-      "measure": 4,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of E5."
-    },
-    {
-      "id": "event-070",
-      "type": "wrong_note",
-      "videoTime": 11.518,
-      "windowEnd": 12.018,
-      "measure": 4,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of C4."
-    },
-    {
-      "id": "event-071",
-      "type": "wrong_note",
-      "videoTime": 11.721,
-      "windowEnd": 12.221,
-      "measure": 4,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of E4."
-    },
-    {
-      "id": "event-072",
+      "id": "event-023",
       "type": "extra_note",
-      "videoTime": 11.884,
-      "windowEnd": 12.384,
-      "measure": 4,
+      "videoTime": 36.861,
+      "windowEnd": 37.361,
+      "measure": 24,
       "expected": null,
       "actual": {
-        "midi": 78,
-        "name": "F#5"
+        "midi": 46,
+        "name": "A#2"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
+      "explanation": "A#2 was played without a matching reference note."
     },
     {
-      "id": "event-073",
-      "type": "wrong_note",
-      "videoTime": 11.924,
-      "windowEnd": 12.424,
-      "measure": 4,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of G4."
-    },
-    {
-      "id": "event-074",
-      "type": "wrong_note",
-      "videoTime": 12.127,
-      "windowEnd": 12.627,
-      "measure": 4,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of C5."
-    },
-    {
-      "id": "event-075",
-      "type": "wrong_note",
-      "videoTime": 12.33,
-      "windowEnd": 12.83,
-      "measure": 4,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of E5."
-    },
-    {
-      "id": "event-076",
-      "type": "extra_note",
-      "videoTime": 12.477,
-      "windowEnd": 12.977,
-      "measure": 4,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-077",
-      "type": "wrong_note",
-      "videoTime": 12.533,
-      "windowEnd": 13.033,
-      "measure": 4,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of G4."
-    },
-    {
-      "id": "event-078",
-      "type": "wrong_note",
-      "videoTime": 12.736,
-      "windowEnd": 13.236,
-      "measure": 4,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of C5."
-    },
-    {
-      "id": "event-079",
-      "type": "wrong_note",
-      "videoTime": 12.939,
-      "windowEnd": 13.439,
-      "measure": 4,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of E5."
-    },
-    {
-      "id": "event-080",
-      "type": "extra_note",
-      "videoTime": 13.057,
-      "windowEnd": 13.557,
-      "measure": 4,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-081",
-      "type": "wrong_note",
-      "videoTime": 13.142,
-      "windowEnd": 13.642,
-      "measure": 5,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of C4."
-    },
-    {
-      "id": "event-082",
-      "type": "wrong_note",
-      "videoTime": 13.345,
-      "windowEnd": 13.845,
-      "measure": 5,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of E4."
-    },
-    {
-      "id": "event-083",
-      "type": "wrong_note",
-      "videoTime": 13.548,
-      "windowEnd": 14.048,
-      "measure": 5,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of A4."
-    },
-    {
-      "id": "event-084",
-      "type": "extra_note",
-      "videoTime": 13.661,
-      "windowEnd": 14.161,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-085",
-      "type": "wrong_note",
-      "videoTime": 13.751,
-      "windowEnd": 14.251,
-      "measure": 5,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B3 was played instead of E5."
-    },
-    {
-      "id": "event-086",
-      "type": "wrong_note",
-      "videoTime": 13.954,
-      "windowEnd": 14.454,
-      "measure": 5,
-      "expected": {
-        "midi": 81,
-        "name": "A5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of A5."
-    },
-    {
-      "id": "event-087",
-      "type": "wrong_note",
-      "videoTime": 14.157,
-      "windowEnd": 14.657,
-      "measure": 5,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of A4."
-    },
-    {
-      "id": "event-088",
-      "type": "extra_note",
-      "videoTime": 14.209,
-      "windowEnd": 14.709,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-089",
-      "type": "extra_note",
-      "videoTime": 14.289,
-      "windowEnd": 14.789,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-090",
-      "type": "wrong_note",
-      "videoTime": 14.36,
-      "windowEnd": 14.86,
-      "measure": 5,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of E5."
-    },
-    {
-      "id": "event-091",
-      "type": "extra_note",
-      "videoTime": 14.405,
-      "windowEnd": 14.905,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-092",
-      "type": "wrong_note",
-      "videoTime": 14.563,
-      "windowEnd": 15.063,
-      "measure": 5,
-      "expected": {
-        "midi": 81,
-        "name": "A5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of A5."
-    },
-    {
-      "id": "event-093",
-      "type": "extra_note",
-      "videoTime": 14.625,
-      "windowEnd": 15.125,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-094",
-      "type": "wrong_note",
-      "videoTime": 14.766,
-      "windowEnd": 15.266,
-      "measure": 5,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of C4."
-    },
-    {
-      "id": "event-095",
-      "type": "extra_note",
-      "videoTime": 14.789,
-      "windowEnd": 15.289,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-096",
-      "type": "wrong_note",
-      "videoTime": 14.969,
-      "windowEnd": 15.469,
-      "measure": 5,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of E4."
-    },
-    {
-      "id": "event-097",
-      "type": "wrong_note",
-      "videoTime": 15.172,
-      "windowEnd": 15.672,
-      "measure": 5,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played instead of A4."
-    },
-    {
-      "id": "event-098",
-      "type": "extra_note",
-      "videoTime": 15.207,
-      "windowEnd": 15.707,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 77,
-        "name": "F5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F5 was played without a matching reference note."
-    },
-    {
-      "id": "event-099",
-      "type": "wrong_note",
-      "videoTime": 15.375,
-      "windowEnd": 15.875,
-      "measure": 5,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of E5."
-    },
-    {
-      "id": "event-100",
-      "type": "wrong_note",
-      "videoTime": 15.578,
-      "windowEnd": 16.078,
-      "measure": 5,
-      "expected": {
-        "midi": 81,
-        "name": "A5"
-      },
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of A5."
-    },
-    {
-      "id": "event-101",
-      "type": "extra_note",
-      "videoTime": 15.764,
-      "windowEnd": 16.264,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-102",
-      "type": "extra_note",
-      "videoTime": 15.764,
-      "windowEnd": 16.264,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-103",
-      "type": "wrong_note",
-      "videoTime": 15.781,
-      "windowEnd": 16.281,
-      "measure": 5,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of A4."
-    },
-    {
-      "id": "event-104",
-      "type": "extra_note",
-      "videoTime": 15.939,
-      "windowEnd": 16.439,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-105",
-      "type": "wrong_note",
-      "videoTime": 15.984,
-      "windowEnd": 16.484,
-      "measure": 5,
-      "expected": {
-        "midi": 76,
-        "name": "E5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of E5."
-    },
-    {
-      "id": "event-106",
-      "type": "extra_note",
-      "videoTime": 16.125,
-      "windowEnd": 16.625,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-107",
-      "type": "wrong_note",
-      "videoTime": 16.187,
-      "windowEnd": 16.687,
-      "measure": 5,
-      "expected": {
-        "midi": 81,
-        "name": "A5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of A5."
-    },
-    {
-      "id": "event-108",
-      "type": "extra_note",
-      "videoTime": 16.334,
-      "windowEnd": 16.834,
-      "measure": 5,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-109",
-      "type": "wrong_note",
-      "videoTime": 16.39,
-      "windowEnd": 16.89,
-      "measure": 6,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of C4."
-    },
-    {
-      "id": "event-110",
-      "type": "wrong_note",
-      "videoTime": 16.593,
-      "windowEnd": 17.093,
-      "measure": 6,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of D4."
-    },
-    {
-      "id": "event-111",
-      "type": "extra_note",
-      "videoTime": 16.716,
-      "windowEnd": 17.216,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played without a matching reference note."
-    },
-    {
-      "id": "event-112",
-      "type": "extra_note",
-      "videoTime": 16.716,
-      "windowEnd": 17.216,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-113",
-      "type": "extra_note",
-      "videoTime": 16.891,
-      "windowEnd": 17.391,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-114",
-      "type": "wrong_note",
-      "videoTime": 16.999,
-      "windowEnd": 17.499,
-      "measure": 6,
-      "expected": {
-        "midi": 69,
-        "name": "A4"
-      },
-      "actual": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B3 was played instead of A4."
-    },
-    {
-      "id": "event-115",
-      "type": "extra_note",
-      "videoTime": 17.1,
-      "windowEnd": 17.6,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-116",
-      "type": "wrong_note",
-      "videoTime": 17.202,
-      "windowEnd": 17.702,
-      "measure": 6,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of D5."
-    },
-    {
-      "id": "event-117",
-      "type": "extra_note",
-      "videoTime": 17.286,
-      "windowEnd": 17.786,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-118",
+      "id": "event-024",
       "type": "timing_early",
-      "videoTime": 17.405,
-      "windowEnd": 17.905,
-      "measure": 6,
+      "videoTime": 36.908,
+      "windowEnd": 37.408,
+      "measure": 24,
       "expected": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 74,
+        "name": "D5"
       },
       "actual": {
-        "midi": 66,
-        "name": "F#4"
+        "midi": 74,
+        "name": "D5"
       },
-      "timingDeltaMs": -146,
+      "timingDeltaMs": -46,
       "severity": "low",
-      "explanation": "F#4 was played 146 ms early."
+      "explanation": "D5 was played 46 ms early."
     },
     {
-      "id": "event-119",
-      "type": "extra_note",
-      "videoTime": 17.484,
-      "windowEnd": 17.984,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-120",
-      "type": "wrong_note",
-      "videoTime": 17.608,
-      "windowEnd": 18.108,
-      "measure": 6,
+      "id": "event-025",
+      "type": "timing_early",
+      "videoTime": 37.697,
+      "windowEnd": 38.197,
+      "measure": 24,
       "expected": {
-        "midi": 69,
-        "name": "A4"
+        "midi": 53,
+        "name": "F3"
       },
       "actual": {
-        "midi": 63,
-        "name": "D#4"
+        "midi": 53,
+        "name": "F3"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played instead of A4."
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "F3 was played 47 ms early."
     },
     {
-      "id": "event-121",
-      "type": "wrong_note",
-      "videoTime": 17.811,
-      "windowEnd": 18.311,
-      "measure": 6,
+      "id": "event-026",
+      "type": "timing_early",
+      "videoTime": 37.697,
+      "windowEnd": 38.197,
+      "measure": 24,
       "expected": {
-        "midi": 74,
-        "name": "D5"
+        "midi": 84,
+        "name": "C6"
       },
       "actual": {
-        "midi": 78,
-        "name": "F#5"
+        "midi": 84,
+        "name": "C6"
       },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of D5."
+      "timingDeltaMs": -47,
+      "severity": "low",
+      "explanation": "C6 was played 47 ms early."
     },
     {
-      "id": "event-122",
-      "type": "extra_note",
-      "videoTime": 17.855,
-      "windowEnd": 18.355,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-123",
-      "type": "wrong_note",
-      "videoTime": 18.014,
-      "windowEnd": 18.514,
-      "measure": 6,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of C4."
-    },
-    {
-      "id": "event-124",
-      "type": "wrong_note",
-      "videoTime": 18.217,
-      "windowEnd": 18.717,
-      "measure": 6,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played instead of D4."
-    },
-    {
-      "id": "event-125",
-      "type": "extra_note",
-      "videoTime": 18.402,
-      "windowEnd": 18.902,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B3 was played without a matching reference note."
-    },
-    {
-      "id": "event-126",
-      "type": "extra_note",
-      "videoTime": 18.402,
-      "windowEnd": 18.902,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-127",
-      "type": "timing_late",
-      "videoTime": 18.42,
-      "windowEnd": 18.92,
-      "measure": 6,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": 462,
-      "severity": "high",
-      "explanation": "F#4 was played 462 ms late."
-    },
-    {
-      "id": "event-128",
-      "type": "extra_note",
-      "videoTime": 18.575,
-      "windowEnd": 19.075,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-129",
-      "type": "extra_note",
-      "videoTime": 18.623,
-      "windowEnd": 19.123,
-      "measure": 6,
-      "expected": null,
-      "actual": {
-        "midi": 63,
-        "name": "D#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-130",
+      "id": "event-027",
       "type": "missing_note",
-      "videoTime": 18.623,
-      "windowEnd": 19.123,
-      "measure": 6,
+      "videoTime": 38.792,
+      "windowEnd": 39.292,
+      "measure": 25,
       "expected": {
-        "midi": 69,
-        "name": "A4"
+        "midi": 47,
+        "name": "B2"
       },
       "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "The expected A4 was not played."
+      "explanation": "The expected B2 was not played."
     },
     {
-      "id": "event-131",
+      "id": "event-028",
+      "type": "extra_note",
+      "videoTime": 38.814,
+      "windowEnd": 39.314,
+      "measure": 25,
+      "expected": null,
+      "actual": {
+        "midi": 47,
+        "name": "B2"
+      },
+      "timingDeltaMs": null,
+      "severity": "medium",
+      "explanation": "B2 was played without a matching reference note."
+    },
+    {
+      "id": "event-029",
+      "type": "extra_note",
+      "videoTime": 40.289,
+      "windowEnd": 40.789,
+      "measure": 26,
+      "expected": null,
+      "actual": {
+        "midi": 39,
+        "name": "D#2"
+      },
+      "timingDeltaMs": null,
+      "severity": "medium",
+      "explanation": "D#2 was played without a matching reference note."
+    },
+    {
+      "id": "event-030",
       "type": "wrong_note",
-      "videoTime": 18.826,
-      "windowEnd": 19.326,
-      "measure": 6,
+      "videoTime": 42.836,
+      "windowEnd": 43.336,
+      "measure": 28,
       "expected": {
-        "midi": 74,
-        "name": "D5"
+        "midi": 47,
+        "name": "B2"
       },
       "actual": {
-        "midi": 78,
-        "name": "F#5"
+        "midi": 39,
+        "name": "D#2"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "F#5 was played instead of D5."
+      "explanation": "D#2 was played instead of B2."
     },
     {
-      "id": "event-132",
+      "id": "event-031",
       "type": "extra_note",
-      "videoTime": 18.993,
-      "windowEnd": 19.493,
-      "measure": 6,
+      "videoTime": 42.845,
+      "windowEnd": 43.345,
+      "measure": 28,
       "expected": null,
       "actual": {
-        "midi": 71,
-        "name": "B4"
+        "midi": 47,
+        "name": "B2"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
+      "explanation": "B2 was played without a matching reference note."
     },
     {
-      "id": "event-133",
-      "type": "timing_late",
-      "videoTime": 19.029,
-      "windowEnd": 19.529,
-      "measure": 6,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": 457,
-      "severity": "high",
-      "explanation": "F#4 was played 457 ms late."
-    },
-    {
-      "id": "event-134",
+      "id": "event-032",
       "type": "extra_note",
-      "videoTime": 19.191,
-      "windowEnd": 19.691,
-      "measure": 6,
+      "videoTime": 47.143,
+      "windowEnd": 47.643,
+      "measure": 30,
       "expected": null,
       "actual": {
-        "midi": 63,
-        "name": "D#4"
+        "midi": 45,
+        "name": "A2"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "D#4 was played without a matching reference note."
+      "explanation": "A2 was played without a matching reference note."
     },
     {
-      "id": "event-135",
+      "id": "event-033",
       "type": "missing_note",
-      "videoTime": 19.232,
-      "windowEnd": 19.732,
-      "measure": 6,
+      "videoTime": 47.173,
+      "windowEnd": 47.673,
+      "measure": 30,
       "expected": {
-        "midi": 69,
-        "name": "A4"
+        "midi": 45,
+        "name": "A2"
       },
       "actual": null,
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "The expected A4 was not played."
+      "explanation": "The expected A2 was not played."
     },
     {
-      "id": "event-136",
-      "type": "wrong_note",
-      "videoTime": 19.435,
-      "windowEnd": 19.935,
-      "measure": 6,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
+      "id": "event-034",
+      "type": "extra_note",
+      "videoTime": 48.132,
+      "windowEnd": 48.632,
+      "measure": 31,
+      "expected": null,
       "actual": {
-        "midi": 71,
-        "name": "B4"
+        "midi": 79,
+        "name": "G5"
       },
       "timingDeltaMs": null,
       "severity": "medium",
-      "explanation": "B4 was played instead of D5."
+      "explanation": "G5 was played without a matching reference note."
     },
     {
-      "id": "event-137",
-      "type": "wrong_note",
-      "videoTime": 19.638,
-      "windowEnd": 20.138,
-      "measure": 7,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played instead of B3."
-    },
-    {
-      "id": "event-138",
-      "type": "wrong_note",
-      "videoTime": 19.841,
-      "windowEnd": 20.341,
-      "measure": 7,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 49,
-        "name": "C#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#3 was played instead of D4."
-    },
-    {
-      "id": "event-139",
-      "type": "wrong_note",
-      "videoTime": 20.044,
-      "windowEnd": 20.544,
-      "measure": 7,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played instead of G4."
-    },
-    {
-      "id": "event-140",
-      "type": "wrong_note",
-      "videoTime": 20.247,
-      "windowEnd": 20.747,
-      "measure": 7,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of D5."
-    },
-    {
-      "id": "event-141",
+      "id": "event-035",
       "type": "missing_note",
-      "videoTime": 20.45,
-      "windowEnd": 20.95,
-      "measure": 7,
+      "videoTime": 48.161,
+      "windowEnd": 48.661,
+      "measure": 31,
       "expected": {
         "midi": 79,
         "name": "G5"
@@ -2511,1323 +860,6 @@
       "timingDeltaMs": null,
       "severity": "medium",
       "explanation": "The expected G5 was not played."
-    },
-    {
-      "id": "event-142",
-      "type": "wrong_note",
-      "videoTime": 20.653,
-      "windowEnd": 21.153,
-      "measure": 7,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of G4."
-    },
-    {
-      "id": "event-143",
-      "type": "wrong_note",
-      "videoTime": 20.856,
-      "windowEnd": 21.356,
-      "measure": 7,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of D5."
-    },
-    {
-      "id": "event-144",
-      "type": "wrong_note",
-      "videoTime": 21.059,
-      "windowEnd": 21.559,
-      "measure": 7,
-      "expected": {
-        "midi": 79,
-        "name": "G5"
-      },
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played instead of G5."
-    },
-    {
-      "id": "event-145",
-      "type": "extra_note",
-      "videoTime": 21.166,
-      "windowEnd": 21.666,
-      "measure": 7,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-146",
-      "type": "wrong_note",
-      "videoTime": 21.262,
-      "windowEnd": 21.762,
-      "measure": 7,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of B3."
-    },
-    {
-      "id": "event-147",
-      "type": "extra_note",
-      "videoTime": 21.341,
-      "windowEnd": 21.841,
-      "measure": 7,
-      "expected": null,
-      "actual": {
-        "midi": 49,
-        "name": "C#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#3 was played without a matching reference note."
-    },
-    {
-      "id": "event-148",
-      "type": "extra_note",
-      "videoTime": 21.341,
-      "windowEnd": 21.841,
-      "measure": 7,
-      "expected": null,
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played without a matching reference note."
-    },
-    {
-      "id": "event-149",
-      "type": "extra_note",
-      "videoTime": 21.341,
-      "windowEnd": 21.841,
-      "measure": 7,
-      "expected": null,
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played without a matching reference note."
-    },
-    {
-      "id": "event-150",
-      "type": "wrong_note",
-      "videoTime": 21.465,
-      "windowEnd": 21.965,
-      "measure": 7,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played instead of D4."
-    },
-    {
-      "id": "event-151",
-      "type": "wrong_note",
-      "videoTime": 21.668,
-      "windowEnd": 22.168,
-      "measure": 7,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of G4."
-    },
-    {
-      "id": "event-152",
-      "type": "missing_note",
-      "videoTime": 21.871,
-      "windowEnd": 22.371,
-      "measure": 7,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D5 was not played."
-    },
-    {
-      "id": "event-153",
-      "type": "wrong_note",
-      "videoTime": 22.074,
-      "windowEnd": 22.574,
-      "measure": 7,
-      "expected": {
-        "midi": 79,
-        "name": "G5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of G5."
-    },
-    {
-      "id": "event-154",
-      "type": "wrong_note",
-      "videoTime": 22.277,
-      "windowEnd": 22.777,
-      "measure": 7,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of G4."
-    },
-    {
-      "id": "event-155",
-      "type": "wrong_note",
-      "videoTime": 22.48,
-      "windowEnd": 22.98,
-      "measure": 7,
-      "expected": {
-        "midi": 74,
-        "name": "D5"
-      },
-      "actual": {
-        "midi": 56,
-        "name": "G#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "G#3 was played instead of D5."
-    },
-    {
-      "id": "event-156",
-      "type": "wrong_note",
-      "videoTime": 22.683,
-      "windowEnd": 23.183,
-      "measure": 7,
-      "expected": {
-        "midi": 79,
-        "name": "G5"
-      },
-      "actual": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "B4 was played instead of G5."
-    },
-    {
-      "id": "event-157",
-      "type": "wrong_note",
-      "videoTime": 22.886,
-      "windowEnd": 23.386,
-      "measure": 8,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": {
-        "midi": 54,
-        "name": "F#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#3 was played instead of B3."
-    },
-    {
-      "id": "event-158",
-      "type": "missing_note",
-      "videoTime": 23.089,
-      "windowEnd": 23.589,
-      "measure": 8,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C4 was not played."
-    },
-    {
-      "id": "event-159",
-      "type": "wrong_note",
-      "videoTime": 23.292,
-      "windowEnd": 23.792,
-      "measure": 8,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played instead of E4."
-    },
-    {
-      "id": "event-160",
-      "type": "missing_note",
-      "videoTime": 23.495,
-      "windowEnd": 23.995,
-      "measure": 8,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-161",
-      "type": "extra_note",
-      "videoTime": 23.582,
-      "windowEnd": 24.082,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-162",
-      "type": "extra_note",
-      "videoTime": 23.593,
-      "windowEnd": 24.093,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 70,
-        "name": "A#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "A#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-163",
-      "type": "missing_note",
-      "videoTime": 23.698,
-      "windowEnd": 24.198,
-      "measure": 8,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-164",
-      "type": "extra_note",
-      "videoTime": 23.791,
-      "windowEnd": 24.291,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 61,
-        "name": "C#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-165",
-      "type": "extra_note",
-      "videoTime": 23.802,
-      "windowEnd": 24.302,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 70,
-        "name": "A#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "A#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-166",
-      "type": "missing_note",
-      "videoTime": 23.901,
-      "windowEnd": 24.401,
-      "measure": 8,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-167",
-      "type": "extra_note",
-      "videoTime": 23.991,
-      "windowEnd": 24.491,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 78,
-        "name": "F#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-168",
-      "type": "missing_note",
-      "videoTime": 24.104,
-      "windowEnd": 24.604,
-      "measure": 8,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-169",
-      "type": "extra_note",
-      "videoTime": 24.152,
-      "windowEnd": 24.652,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 70,
-        "name": "A#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "A#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-170",
-      "type": "missing_note",
-      "videoTime": 24.307,
-      "windowEnd": 24.807,
-      "measure": 8,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-171",
-      "type": "extra_note",
-      "videoTime": 24.361,
-      "windowEnd": 24.861,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 73,
-        "name": "C#5"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "C#5 was played without a matching reference note."
-    },
-    {
-      "id": "event-172",
-      "type": "extra_note",
-      "videoTime": 24.409,
-      "windowEnd": 24.909,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 54,
-        "name": "F#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#3 was played without a matching reference note."
-    },
-    {
-      "id": "event-173",
-      "type": "missing_note",
-      "videoTime": 24.51,
-      "windowEnd": 25.01,
-      "measure": 8,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B3 was not played."
-    },
-    {
-      "id": "event-174",
-      "type": "extra_note",
-      "videoTime": 24.536,
-      "windowEnd": 25.036,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 70,
-        "name": "A#4"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "A#4 was played without a matching reference note."
-    },
-    {
-      "id": "event-175",
-      "type": "extra_note",
-      "videoTime": 24.616,
-      "windowEnd": 25.116,
-      "measure": 8,
-      "expected": null,
-      "actual": {
-        "midi": 54,
-        "name": "F#3"
-      },
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "F#3 was played without a matching reference note."
-    },
-    {
-      "id": "event-176",
-      "type": "missing_note",
-      "videoTime": 24.713,
-      "windowEnd": 25.213,
-      "measure": 8,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C4 was not played."
-    },
-    {
-      "id": "event-177",
-      "type": "missing_note",
-      "videoTime": 24.916,
-      "windowEnd": 25.416,
-      "measure": 8,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-178",
-      "type": "missing_note",
-      "videoTime": 25.119,
-      "windowEnd": 25.619,
-      "measure": 8,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-179",
-      "type": "missing_note",
-      "videoTime": 25.322,
-      "windowEnd": 25.822,
-      "measure": 8,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-180",
-      "type": "missing_note",
-      "videoTime": 25.525,
-      "windowEnd": 26.025,
-      "measure": 8,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-181",
-      "type": "missing_note",
-      "videoTime": 25.728,
-      "windowEnd": 26.228,
-      "measure": 8,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-182",
-      "type": "missing_note",
-      "videoTime": 25.931,
-      "windowEnd": 26.431,
-      "measure": 8,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-183",
-      "type": "missing_note",
-      "videoTime": 26.134,
-      "windowEnd": 26.634,
-      "measure": 9,
-      "expected": {
-        "midi": 57,
-        "name": "A3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected A3 was not played."
-    },
-    {
-      "id": "event-184",
-      "type": "missing_note",
-      "videoTime": 26.337,
-      "windowEnd": 26.837,
-      "measure": 9,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C4 was not played."
-    },
-    {
-      "id": "event-185",
-      "type": "missing_note",
-      "videoTime": 26.54,
-      "windowEnd": 27.04,
-      "measure": 9,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-186",
-      "type": "missing_note",
-      "videoTime": 26.743,
-      "windowEnd": 27.243,
-      "measure": 9,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-187",
-      "type": "missing_note",
-      "videoTime": 26.946,
-      "windowEnd": 27.446,
-      "measure": 9,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-188",
-      "type": "missing_note",
-      "videoTime": 27.149,
-      "windowEnd": 27.649,
-      "measure": 9,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-189",
-      "type": "missing_note",
-      "videoTime": 27.352,
-      "windowEnd": 27.852,
-      "measure": 9,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-190",
-      "type": "missing_note",
-      "videoTime": 27.555,
-      "windowEnd": 28.055,
-      "measure": 9,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-191",
-      "type": "missing_note",
-      "videoTime": 27.758,
-      "windowEnd": 28.258,
-      "measure": 9,
-      "expected": {
-        "midi": 57,
-        "name": "A3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected A3 was not played."
-    },
-    {
-      "id": "event-192",
-      "type": "missing_note",
-      "videoTime": 27.961,
-      "windowEnd": 28.461,
-      "measure": 9,
-      "expected": {
-        "midi": 60,
-        "name": "C4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C4 was not played."
-    },
-    {
-      "id": "event-193",
-      "type": "missing_note",
-      "videoTime": 28.164,
-      "windowEnd": 28.664,
-      "measure": 9,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-194",
-      "type": "missing_note",
-      "videoTime": 28.367,
-      "windowEnd": 28.867,
-      "measure": 9,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-195",
-      "type": "missing_note",
-      "videoTime": 28.57,
-      "windowEnd": 29.07,
-      "measure": 9,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-196",
-      "type": "missing_note",
-      "videoTime": 28.773,
-      "windowEnd": 29.273,
-      "measure": 9,
-      "expected": {
-        "midi": 64,
-        "name": "E4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected E4 was not played."
-    },
-    {
-      "id": "event-197",
-      "type": "missing_note",
-      "videoTime": 28.976,
-      "windowEnd": 29.476,
-      "measure": 9,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-198",
-      "type": "missing_note",
-      "videoTime": 29.179,
-      "windowEnd": 29.679,
-      "measure": 9,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-199",
-      "type": "missing_note",
-      "videoTime": 29.382,
-      "windowEnd": 29.882,
-      "measure": 10,
-      "expected": {
-        "midi": 50,
-        "name": "D3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D3 was not played."
-    },
-    {
-      "id": "event-200",
-      "type": "missing_note",
-      "videoTime": 29.585,
-      "windowEnd": 30.085,
-      "measure": 10,
-      "expected": {
-        "midi": 57,
-        "name": "A3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected A3 was not played."
-    },
-    {
-      "id": "event-201",
-      "type": "missing_note",
-      "videoTime": 29.788,
-      "windowEnd": 30.288,
-      "measure": 10,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-202",
-      "type": "timing_early",
-      "videoTime": 29.991,
-      "windowEnd": 30.491,
-      "measure": 10,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": -8106,
-      "severity": "high",
-      "explanation": "F#4 was played 8106 ms early."
-    },
-    {
-      "id": "event-203",
-      "type": "missing_note",
-      "videoTime": 30.194,
-      "windowEnd": 30.694,
-      "measure": 10,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-204",
-      "type": "missing_note",
-      "videoTime": 30.397,
-      "windowEnd": 30.897,
-      "measure": 10,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-205",
-      "type": "timing_early",
-      "videoTime": 30.6,
-      "windowEnd": 31.1,
-      "measure": 10,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "timingDeltaMs": -8156,
-      "severity": "high",
-      "explanation": "F#4 was played 8156 ms early."
-    },
-    {
-      "id": "event-206",
-      "type": "missing_note",
-      "videoTime": 30.803,
-      "windowEnd": 31.303,
-      "measure": 10,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-207",
-      "type": "missing_note",
-      "videoTime": 31.006,
-      "windowEnd": 31.506,
-      "measure": 10,
-      "expected": {
-        "midi": 50,
-        "name": "D3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D3 was not played."
-    },
-    {
-      "id": "event-208",
-      "type": "missing_note",
-      "videoTime": 31.209,
-      "windowEnd": 31.709,
-      "measure": 10,
-      "expected": {
-        "midi": 57,
-        "name": "A3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected A3 was not played."
-    },
-    {
-      "id": "event-209",
-      "type": "missing_note",
-      "videoTime": 31.412,
-      "windowEnd": 31.912,
-      "measure": 10,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-210",
-      "type": "missing_note",
-      "videoTime": 31.615,
-      "windowEnd": 32.115,
-      "measure": 10,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected F#4 was not played."
-    },
-    {
-      "id": "event-211",
-      "type": "missing_note",
-      "videoTime": 31.818,
-      "windowEnd": 32.318,
-      "measure": 10,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-212",
-      "type": "missing_note",
-      "videoTime": 32.021,
-      "windowEnd": 32.521,
-      "measure": 10,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-213",
-      "type": "missing_note",
-      "videoTime": 32.224,
-      "windowEnd": 32.724,
-      "measure": 10,
-      "expected": {
-        "midi": 66,
-        "name": "F#4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected F#4 was not played."
-    },
-    {
-      "id": "event-214",
-      "type": "missing_note",
-      "videoTime": 32.427,
-      "windowEnd": 32.927,
-      "measure": 10,
-      "expected": {
-        "midi": 72,
-        "name": "C5"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected C5 was not played."
-    },
-    {
-      "id": "event-215",
-      "type": "missing_note",
-      "videoTime": 32.63,
-      "windowEnd": 33.13,
-      "measure": 11,
-      "expected": {
-        "midi": 55,
-        "name": "G3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G3 was not played."
-    },
-    {
-      "id": "event-216",
-      "type": "missing_note",
-      "videoTime": 32.833,
-      "windowEnd": 33.333,
-      "measure": 11,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B3 was not played."
-    },
-    {
-      "id": "event-217",
-      "type": "missing_note",
-      "videoTime": 33.036,
-      "windowEnd": 33.536,
-      "measure": 11,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-218",
-      "type": "missing_note",
-      "videoTime": 33.239,
-      "windowEnd": 33.739,
-      "measure": 11,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-219",
-      "type": "missing_note",
-      "videoTime": 33.442,
-      "windowEnd": 33.942,
-      "measure": 11,
-      "expected": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B4 was not played."
-    },
-    {
-      "id": "event-220",
-      "type": "missing_note",
-      "videoTime": 33.645,
-      "windowEnd": 34.145,
-      "measure": 11,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-221",
-      "type": "missing_note",
-      "videoTime": 33.848,
-      "windowEnd": 34.348,
-      "measure": 11,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
-    },
-    {
-      "id": "event-222",
-      "type": "missing_note",
-      "videoTime": 34.051,
-      "windowEnd": 34.551,
-      "measure": 11,
-      "expected": {
-        "midi": 71,
-        "name": "B4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B4 was not played."
-    },
-    {
-      "id": "event-223",
-      "type": "missing_note",
-      "videoTime": 34.254,
-      "windowEnd": 34.754,
-      "measure": 11,
-      "expected": {
-        "midi": 55,
-        "name": "G3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G3 was not played."
-    },
-    {
-      "id": "event-224",
-      "type": "missing_note",
-      "videoTime": 34.457,
-      "windowEnd": 34.957,
-      "measure": 11,
-      "expected": {
-        "midi": 59,
-        "name": "B3"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected B3 was not played."
-    },
-    {
-      "id": "event-225",
-      "type": "missing_note",
-      "videoTime": 34.66,
-      "windowEnd": 35.0,
-      "measure": 11,
-      "expected": {
-        "midi": 62,
-        "name": "D4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected D4 was not played."
-    },
-    {
-      "id": "event-226",
-      "type": "missing_note",
-      "videoTime": 34.863,
-      "windowEnd": 35.0,
-      "measure": 11,
-      "expected": {
-        "midi": 67,
-        "name": "G4"
-      },
-      "actual": null,
-      "timingDeltaMs": null,
-      "severity": "medium",
-      "explanation": "The expected G4 was not played."
     }
   ]
 }

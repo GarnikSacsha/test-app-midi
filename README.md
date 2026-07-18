@@ -31,17 +31,18 @@ Copy-Item .env.example .env
 
 ## Prepare and analyze the real demo
 
-The preparation command downloads only the fixed Wikimedia Commons video and Mutopia MIDI, records SHA-256 checksums, and produces the first 35 seconds as H.264/AAC MP4. Existing known-good assets are replaced only after a successful download/transcode.
+The shipped demo uses the performer-provided 52-second MP4 and committed Basic Pitch transcription. Since an original score file was not available, a deterministic command filters weak detections and quantizes the retained notes to a 152 BPM reference grid before the normal alignment and scoring stages.
 
 ```powershell
-analysis/.venv/Scripts/tempo-prepare-demo
-analysis/.venv/Scripts/tempo-analyze --video public/media/performance.mp4 --reference data/demo-session/reference.mid --metadata data/demo-session/metadata.json --output data/demo-session
+analysis/.venv/Scripts/tempo-reconstruct-reference --performance-midi public/media/friend-performance-transcribed.mid --output data/demo-session/reference.mid --tempo 152 --minimum-velocity 18 --subdivisions-per-beat 4
+Copy-Item data/demo-session/reference.mid public/media/friend-performance-reference.mid
+analysis/.venv/Scripts/tempo-analyze --video public/media/friend-performance.mp4 --reference data/demo-session/reference.mid --metadata data/demo-session/metadata.json --output data/demo-session --transcribed-midi public/media/friend-performance-transcribed.mid
 ```
 
 For fast deterministic development, inference can be skipped while every later stage still runs:
 
 ```powershell
-analysis/.venv/Scripts/tempo-analyze --video public/media/performance.mp4 --reference data/demo-session/reference.mid --metadata data/demo-session/metadata.json --output data/demo-session --transcribed-midi data/demo-session/transcribed.mid
+analysis/.venv/Scripts/tempo-analyze --video public/media/friend-performance.mp4 --reference data/demo-session/reference.mid --metadata data/demo-session/metadata.json --output data/demo-session --transcribed-midi data/demo-session/transcribed.mid
 ```
 
 Generated deployable artifacts live in `data/demo-session/` and `public/media/`. The intermediate WAV and downloaded OGV are ignored.
@@ -57,7 +58,7 @@ Open `http://localhost:5173`. Vite proxies API requests to Express on port 3000.
 - `GET /health`
 - `GET /api/sessions/demo`
 - `POST /api/sessions/demo/feedback`
-- `GET /media/performance.mp4` with byte-range support
+- `GET /media/friend-performance.mp4` with byte-range support
 
 ## Verification
 
@@ -77,7 +78,7 @@ pnpm build
 pnpm start
 Invoke-WebRequest http://localhost:3000/health
 Invoke-WebRequest http://localhost:3000/api/sessions/demo
-Invoke-WebRequest -Headers @{ Range = "bytes=0-1023" } http://localhost:3000/media/performance.mp4
+Invoke-WebRequest -Headers @{ Range = "bytes=0-1023" } http://localhost:3000/media/friend-performance.mp4
 ```
 
 ## Railway deployment
@@ -100,11 +101,11 @@ No database, volume, Docker image, Python runtime, upload flow, or online transc
 
 ## Sources and attribution
 
-- Performance: Ratigan, *JS Bach Prélude en do majeur*, original recording/upload dated 2004-07-24, [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv), CC BY-SA 3.0/GFDL.
-- Reference: J. S. Bach, *Prelude No. 1 in C major, BWV 846*, [Mutopia Project edition](https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/), public domain.
+- Performance: private pianist; recording supplied by the project author with performer permission for this technical demonstration.
+- Reference: deterministic project artifact reconstructed from the supplied performance transcription and published with the demo.
 
 ## Limitations and production path
 
-This is not a universal transcription benchmark. The licensed source is a 2004 recording at only 160×112 and roughly 131 kbps, so its real Basic Pitch result contains substantial pitch uncertainty. The repository deliberately preserves real model output rather than hand-editing corrections. The fixed tempo-scale/onset calibration and inference thresholds are recorded in metadata.
+This is not a universal transcription benchmark or score-authoritative grade. The phone recording has a 62 kbps audio track, and its original score file was unavailable. The reference is therefore reconstructed from reliable detected notes and a fixed rhythmic grid; the repository preserves deterministic model/alignment output rather than hand-editing favorable corrections. Thresholds, hashes, and reconstruction settings are recorded in metadata.
 
 A production version should add PostgreSQL, object storage, authenticated uploads, validation, a background processing queue with progress/retries, scalable transcription workers, stronger score-following, multiple reference editions, and session history. Live capture should follow only after the asynchronous workflow is reliable.
