@@ -27,3 +27,5 @@ Requirements are owned by [REQ.md](REQ.md), temporary progress by [STATUS.md](ST
 ## Deterministic offline analysis
 
 The Python package normalizes all MIDI instruments into immutable note events, performs a pitch-first global alignment, estimates a robust affine timing calibration, and runs a calibrated pitch-and-timing alignment. It classifies only the five contract event types, maps reference time through tempo and time-signature changes to one-based measures, calculates the published 70/30 note/timing score, validates the camel-case artifact with strict Pydantic models, and atomically replaces an output only after successfully reading it back.
+
+The installed `tempo-analyze` command runs preflight, normalized WAV extraction, Basic Pitch transcription, alignment, classification, scoring, schema validation, and atomic artifact output. Supplying `--transcribed-midi` skips inference without skipping any deterministic stage; this is used by the stable integration snapshot. Transcribed MIDI is also validated before atomically replacing the previous artifact.

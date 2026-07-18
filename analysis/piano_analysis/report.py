@@ -6,6 +6,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from collections.abc import Callable
 from typing import Any, Literal, Sequence
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
@@ -141,16 +142,30 @@ def _severity(kind: str, delta_ms: int | None = None) -> Literal["low", "medium"
 def classify_events(
     reference: Sequence[NoteEvent], performed: Sequence[NoteEvent], result: AlignmentResult,
     calibration: TimingCalibration, mapper: MeasureMapper, timing_tolerance_ms: int = 120,
-    window_seconds: float = .5,
+    window_seconds: float = .5, reference_to_video: Callable[[float], float] | None = None,
+    maximum_video_time: float | None = None,
 ) -> tuple[Event, ...]:
     """Convert an alignment into the only five supported correction event types."""
+    to_video = reference_to_video or (lambda value: value)
+
+    def bounded_window(time: float) -> tuple[float, float]:
+        video_time = max(0.0, time)
+        if maximum_video_time is not None:
+            video_time = min(video_time, maximum_video_time)
+        video_time = round(video_time, 3)
+        window_end = video_time + window_seconds
+        if maximum_video_time is not None:
+            window_end = min(window_end, maximum_video_time)
+        return video_time, round(window_end, 3)
+
     raw: list[tuple[float, int, str, Event]] = []
     for pair in result.pairs:
         expected, actual = reference[pair.reference_index], performed[pair.performed_index]
         measure = mapper.measure_at(expected.start_seconds)
+        video_time, window_end = bounded_window(actual.start_seconds)
         if expected.pitch != actual.pitch:
-            event = Event(id="", type="wrong_note", video_time=actual.start_seconds,
-                window_end=actual.start_seconds + window_seconds, measure=measure,
+            event = Event(id="", type="wrong_note", video_time=video_time,
+                window_end=window_end, measure=measure,
                 expected=_note(expected), actual=_note(actual), timing_delta_ms=None,
                 severity="medium", explanation=f"{_note(actual).name} was played instead of {_note(expected).name}.")
             raw.append((event.video_time, measure, event.type, event)); continue
@@ -162,19 +177,21 @@ def classify_events(
             kind = "timing_late"; explanation = f"{_note(expected).name} was played {delta_ms} ms late."
         else:
             continue
-        event = Event(id="", type=kind, video_time=actual.start_seconds, window_end=actual.start_seconds + window_seconds,
+        event = Event(id="", type=kind, video_time=video_time, window_end=window_end,
             measure=measure, expected=_note(expected), actual=_note(actual), timing_delta_ms=delta_ms,
             severity=_severity(kind, delta_ms), explanation=explanation)
         raw.append((event.video_time, measure, event.type, event))
     for index in result.unmatched_reference_indices:
         expected = reference[index]; measure = mapper.measure_at(expected.start_seconds)
-        event = Event(id="", type="missing_note", video_time=expected.start_seconds, window_end=expected.start_seconds + window_seconds,
+        video_time, window_end = bounded_window(to_video(expected.start_seconds))
+        event = Event(id="", type="missing_note", video_time=video_time, window_end=window_end,
             measure=measure, expected=_note(expected), actual=None, timing_delta_ms=None, severity="medium",
             explanation=f"The expected {_note(expected).name} was not played.")
         raw.append((event.video_time, measure, event.type, event))
     for index in result.unmatched_performed_indices:
         actual = performed[index]; measure = mapper.measure_at(calibration.normalize(actual.start_seconds))
-        event = Event(id="", type="extra_note", video_time=actual.start_seconds, window_end=actual.start_seconds + window_seconds,
+        video_time, window_end = bounded_window(actual.start_seconds)
+        event = Event(id="", type="extra_note", video_time=video_time, window_end=window_end,
             measure=measure, expected=None, actual=_note(actual), timing_delta_ms=None, severity="medium",
             explanation=f"{_note(actual).name} was played without a matching reference note.")
         raw.append((event.video_time, measure, event.type, event))
@@ -185,16 +202,26 @@ def classify_events(
 def build_artifact(
     *, metadata: dict[str, Any], reference: Sequence[NoteEvent], performed: Sequence[NoteEvent],
     alignment: AlignmentResult, calibration: TimingCalibration, mapper: MeasureMapper,
-    measure_windows: Sequence[MeasureWindow],
+    measure_windows: Sequence[MeasureWindow], reference_to_video: Callable[[float], float] | None = None,
 ) -> AnalysisArtifact:
     parsed_metadata = Metadata.model_validate(metadata)
-    events = classify_events(reference, performed, alignment, calibration, mapper, parsed_metadata.timing_tolerance_ms)
+    events = classify_events(
+        reference, performed, alignment, calibration, mapper,
+        parsed_metadata.timing_tolerance_ms,
+        reference_to_video=reference_to_video,
+        maximum_video_time=parsed_metadata.duration_seconds,
+    )
     note_errors = sum(event.type in {"wrong_note", "missing_note", "extra_note"} for event in events)
     equal_pitch_pairs = [pair for pair in alignment.pairs if reference[pair.reference_index].pitch == performed[pair.performed_index].pitch]
     on_time = sum(abs(round((calibration.normalize(performed[pair.performed_index].start_seconds) - reference[pair.reference_index].start_seconds) * 1000)) <= parsed_metadata.timing_tolerance_ms for pair in equal_pitch_pairs)
     score = calculate_score(reference_count=len(reference), performed_count=len(performed), note_error_count=note_errors, on_time_correct_pitch_count=on_time, correct_pitch_match_count=len(equal_pitch_pairs))
-    measures = [Measure(number=window.number, start_time=window.start_time, end_time=window.end_time,
-        accuracy=100.0, error_count=sum(event.measure == window.number for event in events)) for window in measure_windows]
+    measures = []
+    for window in measure_windows:
+        error_count = sum(event.measure == window.number for event in events)
+        reference_count = sum(mapper.measure_at(note.start_seconds) == window.number for note in reference)
+        accuracy = round(max(0.0, 100 * (1 - error_count / max(reference_count, 1))), 1)
+        measures.append(Measure(number=window.number, start_time=window.start_time, end_time=window.end_time,
+            accuracy=accuracy, error_count=error_count))
     return AnalysisArtifact(metadata=parsed_metadata, summary=Summary(overall_accuracy=score.overall_accuracy, note_accuracy=score.note_accuracy,
         timing_accuracy=score.timing_accuracy, total_errors=len(events), problematic_measures=sorted({event.measure for event in events})), measures=measures, events=list(events))
 

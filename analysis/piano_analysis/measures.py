@@ -98,19 +98,29 @@ class MeasureMapper:
         if duration_seconds <= 0:
             return ()
         boundaries = {0.0, float(duration_seconds)}
-        # Small deterministic scan over tempo/signature barlines. It avoids an
-        # inverse-tempo helper while keeping generated demo artifacts tiny.
-        step = 0.001
+        # Detect a changed measure with a small scan, then locate its exact
+        # boundary with deterministic bisection. This avoids accumulating a
+        # millisecond drift in long excerpts or across tempo changes.
+        step = 0.05
         previous = self.measure_at(0)
+        previous_time = 0.0
         time = step
         while time < duration_seconds:
             current = self.measure_at(time)
             if current != previous:
-                boundaries.add(round(time, 3))
+                low, high = previous_time, time
+                for _ in range(48):
+                    midpoint = (low + high) / 2
+                    if self.measure_at(midpoint) == previous:
+                        low = midpoint
+                    else:
+                        high = midpoint
+                boundaries.add(round(high, 6))
                 previous = current
+            previous_time = time
             time += step
         ordered = sorted(boundaries)
         return tuple(
             MeasureWindow(self.measure_at(start), start, end)
-            for start, end in zip(ordered, ordered[1:], strict=True)
+            for start, end in zip(ordered, ordered[1:])
         )
