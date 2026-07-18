@@ -2,15 +2,19 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import request from "supertest";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
 import type { AnalysisRepository } from "./repositories/analysis-repository.js";
 import { sessionSchema, type Session } from "../shared/session-schema.js";
+import { feedbackResponseSchema } from "../shared/feedback-schema.js";
+import type { FeedbackService } from "./services/feedback-service.js";
 
 const { default: fixtureData } = await import("../data/demo-session/analysis.json", { with: { type: "json" } });
 const fixture = sessionSchema.parse(fixtureData);
 
 const repositoryWith = (getSession: AnalysisRepository["getSession"]): AnalysisRepository => ({ getSession });
+const feedback = { headline: "Coach", summary: "Summary", strengths: ["Strength"], focusAreas: ["Focus"], nextPracticeSteps: ["Step"], source: "fallback" as const };
+const feedbackServiceWith = (forSession: FeedbackService["forSession"]): FeedbackService => ({ forSession });
 const temporaryRoots: string[] = [];
 
 const productionRoot = async () => {
@@ -65,6 +69,28 @@ describe("GET /api/sessions/demo", () => {
     const response = await request(createApp(repositoryWith(async () => fixture))).get("/api/sessions/missing");
 
     expect(response.status).toBe(404);
+  });
+});
+
+describe("POST /api/sessions/demo/feedback", () => {
+  it("reloads authoritative data and returns validated feedback", async () => {
+    const forSession = vi.fn(async () => feedback);
+    const response = await request(createApp(repositoryWith(async () => fixture), { feedbackService: feedbackServiceWith(forSession) }))
+      .post("/api/sessions/demo/feedback").send({ summary: { overallAccuracy: 0 } });
+    expect(response.status).toBe(200);
+    expect(feedbackResponseSchema.parse(response.body)).toEqual(feedback);
+    expect(forSession).toHaveBeenCalledWith(fixture);
+  });
+
+  it("returns a safe 503 when repository data is invalid or feedback fails", async () => {
+    const invalid = { ...fixture, summary: { ...fixture.summary, totalErrors: 999 } } as Session;
+    const unavailable = { error: "Feedback is unavailable." };
+    await expect(request(createApp(repositoryWith(async () => invalid), { feedbackService: feedbackServiceWith(async () => feedback) })).post("/api/sessions/demo/feedback"))
+      .resolves.toMatchObject({ status: 503, body: unavailable });
+    await expect(request(createApp(repositoryWith(async () => fixture), { feedbackService: feedbackServiceWith(async () => Promise.reject(new Error("secret"))) })).post("/api/sessions/demo/feedback"))
+      .resolves.toMatchObject({ status: 503, body: unavailable });
+    await expect(request(createApp(repositoryWith(async () => Promise.reject(new Error("private path"))), { feedbackService: feedbackServiceWith(async () => feedback) })).post("/api/sessions/demo/feedback"))
+      .resolves.toMatchObject({ status: 503, body: unavailable });
   });
 });
 

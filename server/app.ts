@@ -1,13 +1,16 @@
 import { join } from "node:path";
 import express from "express";
+import { feedbackResponseSchema } from "../shared/feedback-schema.js";
 import { sessionSchema } from "../shared/session-schema.js";
 import type { AnalysisRepository } from "./repositories/analysis-repository.js";
+import type { FeedbackService } from "./services/feedback-service.js";
 
 const unavailableSession = { error: "Demo session is unavailable." };
 
-interface CreateAppOptions {
+export interface CreateAppOptions {
   environment?: string;
   rootDirectory?: string;
+  feedbackService?: FeedbackService;
 }
 
 export const createApp = (repository: AnalysisRepository, options: CreateAppOptions = {}) => {
@@ -23,6 +26,19 @@ export const createApp = (repository: AnalysisRepository, options: CreateAppOpti
       response.json(session);
     } catch {
       response.status(503).json(unavailableSession);
+    }
+  });
+
+  app.post("/api/sessions/demo/feedback", async (_request, response) => {
+    if (!options.feedbackService) {
+      response.status(503).json({ error: "Feedback is unavailable." });
+      return;
+    }
+    try {
+      const session = sessionSchema.parse(await repository.getSession("demo"));
+      response.json(feedbackResponseSchema.parse(await options.feedbackService.forSession(session)));
+    } catch {
+      response.status(503).json({ error: "Feedback is unavailable." });
     }
   });
 
