@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Gemini timeout fix on 2026-07-19: 73 Vitest tests in 11 files passed; TypeScript typecheck passed; and the production client/server build passed. The new 52-second friend performance was remuxed losslessly to browser-ready H.264/AAC MP4 as `public/media/friend-performance.mp4`; candidate transcription proves it is not the existing Bach BWV 846 reference, so it is staged but not yet connected to the deterministic session.
+Gemini timeout fix on 2026-07-19: 73 Vitest tests in 11 files passed; TypeScript typecheck passed; and the production client/server build passed. The new 52-second friend performance was remuxed losslessly to browser-ready H.264/AAC MP4 as `public/media/friend-performance.mp4`; candidate transcription proves it is not the existing Bach BWV 846 reference, so it is staged but not yet connected to the deterministic session. A balanced Basic Pitch pass (`onset=0.30`, `frame=0.15`) produced a valid 347-note, 51.58-second performance transcription at `public/media/friend-performance-transcribed.mid`.
 
 ## Completed
 
