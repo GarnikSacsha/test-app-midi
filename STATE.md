@@ -16,4 +16,6 @@ Express is composed in `server/app.ts` through an `AnalysisRepository` dependenc
 
 The current client is an honest placeholder. Configuration uses `PORT`, `GEMINI_API_KEY`, and `GEMINI_MODEL`; no secret is committed. Future server relative imports use `.js` specifiers to support emitted Node ESM.
 
+Playback synchronization is kept separate from presentation. `selectPlaybackState` uses only artifact measure and event windows to deterministically select the active measure, active correction, and next correction. `usePerformancePlayer` exposes a stable callback ref for its native video element, synchronizes media lifecycle state across element replacement, supports safe immediate seeking and retrying a failed load, and removes all event listeners on cleanup.
+
 Requirements are owned by [REQ.md](REQ.md), temporary progress by [STATUS.md](STATUS.md), and agent rules by [AGENTS.md](AGENTS.md).
