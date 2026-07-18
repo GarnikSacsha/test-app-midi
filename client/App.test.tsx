@@ -64,7 +64,10 @@ describe("App", () => {
   });
 
   it("shows media recovery, back navigation, and an ended completion seam without unmounting video", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
+    const fetchMock = vi.fn((url: string) => Promise.resolve(jsonResponse(url === "/api/sessions/demo" ? fixture : {
+      headline: "Coach", summary: "Keep going.", strengths: ["Pulse"], focusAreas: ["Notes"], nextPracticeSteps: ["Slow practice"], source: "gemini"
+    })));
+    vi.stubGlobal("fetch", fetchMock);
     const { user, video } = await startReview();
     const load = vi.fn();
     Object.defineProperty(video, "load", { configurable: true, value: load });
@@ -74,8 +77,19 @@ describe("App", () => {
     expect(load).toHaveBeenCalledOnce();
 
     setVideoTime(video, 35, "ended");
-    expect(screen.getByText("Performance complete")).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("Performance complete");
     expect(screen.getByLabelText("Performance video")).toBe(video);
+    expect(screen.getByText("90.8%")).toBeVisible();
+    await screen.findByText("Coach");
+    expect(fetchMock).toHaveBeenCalledWith("/api/sessions/demo/feedback", { method: "POST" });
+    expect(fetchMock.mock.calls.filter(([url]) => url === "/api/sessions/demo/feedback")).toHaveLength(1);
+
+    await user.click(screen.getByRole("button", { name: "Review measure 02" }));
+    expect(video.currentTime).toBe(8);
+    expect(screen.queryByRole("heading", { name: "Your review" })).not.toBeInTheDocument();
+    setVideoTime(video, 35, "ended");
+    expect(await screen.findByText("Coach")).toBeVisible();
+    expect(fetchMock.mock.calls.filter(([url]) => url === "/api/sessions/demo/feedback")).toHaveLength(1);
 
     await user.click(screen.getByRole("button", { name: "Back to prepared session" }));
     expect(screen.getByRole("heading", { name: "Prelude No. 1 in C major" })).toHaveFocus();
