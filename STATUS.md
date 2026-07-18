@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Friend-video demo quality gate on 2026-07-19: 44 Python tests passed; 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; and the Playwright synchronized review/report scenario passed. The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings.
+Friend-video demo quality gate on 2026-07-19: 44 Python tests passed; 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; and the Playwright synchronized review/report scenario passed. The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings. Public Railway verification passed for health 200, session 200, MP4 byte-range 206, measure-28 wrong-note review, final metrics, and the reconstructed-reference disclosure.
 
 ## Completed
 
@@ -20,8 +20,8 @@ The friend-provided video now drives the complete prepared session, synchronized
 
 ## Next
 
-Deploy the completed main branch, verify the public video/session/range responses and full browser flow, then record the submission walkthrough.
+Synchronize the verified local `GEMINI_API_KEY` into the Railway service, confirm `source: "gemini"`, then record the submission walkthrough.
 
 ## Blockers
 
-None for the technical-test scope. A score-authoritative product would still require the original MusicXML or MIDI instead of the disclosed reconstructed reference.
+The live Railway coaching endpoint currently returns the validated fallback even though the same full structured request succeeds with the local key in 3.2 seconds. The Railway `GEMINI_API_KEY` must be replaced with the verified local value; transmitting that secret requires explicit user confirmation. A score-authoritative product would also require the original MusicXML or MIDI instead of the disclosed reconstructed reference.
