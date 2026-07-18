@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Task 10 verification on 2026-07-18: all offline analysis tests passed (24 tests), including MIDI normalization, count-in calibration, tempo-scale calibration, insertion/deletion recovery, chord ordering, and calibration fallbacks.
+Task 11 verification on 2026-07-18: all offline analysis tests passed (37 tests), including MIDI normalization and alignment, every supported correction type, timing boundaries, measure mapping, deterministic scores, strict artifact validation, and atomic writes.
 
 ## Completed
 
@@ -10,11 +10,11 @@ Task 1 established the English-only documentation contract, pinned Node dependen
 
 ## Current
 
-The validated demo session now drives both synchronized live review and the continuous post-playback report. The offline pipeline can now normalize and align reference and transcribed MIDI before classification.
+The validated demo session drives both synchronized live review and the continuous post-playback report. The offline pipeline now normalizes and aligns MIDI, classifies pitch and timing corrections, maps them to measures, calculates the published score, and writes a strict artifact atomically.
 
 ## Next
 
-Continue with error classification, measure mapping, scoring, and artifact generation.
+Integrate Basic Pitch and the one-command analysis pipeline, then prepare the licensed real demo assets.
 
 ## Blockers
 

@@ -23,3 +23,7 @@ The review workspace mounts one native video player with `preload="metadata"` an
 After playback, the same workspace presents deterministic summary facts from the validated session and fetches only validated coaching wording from `POST /api/sessions/demo/feedback`. The browser never submits or recalculates metrics. A network or response-validation failure uses the committed safe fallback coaching wording, while report metrics stay visible. One request is issued for each completed playback cycle; reviewing a measure seeks the mounted player and returns to live review.
 
 Requirements are owned by [REQ.md](REQ.md), temporary progress by [STATUS.md](STATUS.md), and agent rules by [AGENTS.md](AGENTS.md).
+
+## Deterministic offline analysis
+
+The Python package normalizes all MIDI instruments into immutable note events, performs a pitch-first global alignment, estimates a robust affine timing calibration, and runs a calibrated pitch-and-timing alignment. It classifies only the five contract event types, maps reference time through tempo and time-signature changes to one-based measures, calculates the published 70/30 note/timing score, validates the camel-case artifact with strict Pydantic models, and atomically replaces an output only after successfully reading it back.
