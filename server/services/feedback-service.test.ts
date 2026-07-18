@@ -31,6 +31,22 @@ describe("FeedbackService", () => {
     expect(observedSignal?.aborted).toBe(true);
   });
 
+  it("allows a structured provider response to exceed eight seconds by default", async () => {
+    vi.useFakeTimers();
+    try {
+      const provider: FeedbackProvider = {
+        generate: vi.fn(async () => new Promise((resolve) => setTimeout(() => resolve(generated), 10_000)))
+      };
+      const result = createFeedbackService({ fallback, provider }).forSession(session);
+
+      await vi.advanceTimersByTimeAsync(10_000);
+
+      await expect(result).resolves.toEqual({ ...generated, source: "gemini" });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("falls back for schema-invalid output", async () => {
     await expect(createFeedbackService({ fallback, provider: { generate: async () => ({ ...generated, unexpected: true }) } }).forSession(session)).resolves.toEqual({ ...fallback, source: "fallback" });
   });

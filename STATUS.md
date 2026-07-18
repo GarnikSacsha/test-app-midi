@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Task 14 local quality gate on 2026-07-18: 42 Python tests passed; 72 Vitest tests in 11 files passed; TypeScript typecheck passed; production client/server build passed; the Playwright review/report smoke test passed; and the production server returned health 200, session 200, and media 206 with `Content-Range: bytes 0-1023/226182`.
+Gemini timeout fix on 2026-07-19: 73 Vitest tests in 11 files passed; TypeScript typecheck passed; and the production client/server build passed. The new 52-second friend performance was remuxed losslessly to browser-ready H.264/AAC MP4 as `public/media/friend-performance.mp4`; candidate transcription proves it is not the existing Bach BWV 846 reference, so it is staged but not yet connected to the deterministic session.
 
 ## Completed
 
@@ -16,12 +16,12 @@ Task 14 added an isolated stable unit-test session, bounded Gemini representativ
 
 ## Current
 
-The local MVP and handoff package are complete and pass the full quality gate. The real demo session drives synchronized live review, the continuous report, and Gemini-or-fallback coaching.
+The local MVP and handoff package are complete. Gemini structured generation now has a 25-second timeout, matching observed response latency while retaining cancellation and fallback behavior. A friend-provided performance video is staged for the replacement demo session, but its matching reference score has not yet been identified.
 
 ## Next
 
-Push the completed main branch, let the connected Railway project deploy it, verify the public URL and Gemini/fallback paths, and record the under-four-minute submission walkthrough.
+Identify the friend performance's piece and obtain its matching reference MIDI, regenerate the deterministic session against `public/media/friend-performance.mp4`, verify synchronization, then deploy and confirm the public Gemini response reports `source: "gemini"`.
 
 ## Blockers
 
-Public Railway smoke testing and the recording require the authenticated Railway project/public URL and cannot be proven by the local repository alone.
+The title or matching MIDI for the friend-provided performance is required before the new video can replace the current session without fabricating note and measure results.

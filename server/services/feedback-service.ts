@@ -25,7 +25,7 @@ const responseCopy = (feedback: Feedback, source: FeedbackResponse["source"]): F
   source
 });
 
-export const createFeedbackService = ({ provider, fallback, timeoutMs = 8_000 }: FeedbackServiceOptions): FeedbackService => {
+export const createFeedbackService = ({ provider, fallback, timeoutMs = 25_000 }: FeedbackServiceOptions): FeedbackService => {
   const parsedFallback = feedbackSchema.parse(fallback);
   const cache = new Map<string, Feedback>();
 
