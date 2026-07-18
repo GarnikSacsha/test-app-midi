@@ -87,6 +87,7 @@ class Metadata(StrictModel):
     title: str; composer: str; work_number: str; performer_or_uploader: str; video_url: str
     duration_seconds: float = Field(gt=0); analysis_mode: Literal["fixture", "basic-pitch"]
     timing_tolerance_ms: int = Field(gt=0); measure_offset: int; clip_offset_seconds: float
+    tempo_scale_override: float | None = Field(default=None, gt=0)
     clip_start_seconds: float = Field(ge=0); clip_end_seconds: float = Field(gt=0)
     source: Source; generated_at: str; versions: dict[str, str]
 
@@ -162,7 +163,11 @@ def classify_events(
     for pair in result.pairs:
         expected, actual = reference[pair.reference_index], performed[pair.performed_index]
         measure = mapper.measure_at(expected.start_seconds)
-        video_time, window_end = bounded_window(actual.start_seconds)
+        # Synchronize the correction to the expected score position. An early
+        # performed onset can legitimately occur before its measure boundary;
+        # anchoring to the expected onset keeps the event in the affected
+        # reference measure while timingDeltaMs preserves what was played.
+        video_time, window_end = bounded_window(to_video(expected.start_seconds))
         if expected.pitch != actual.pitch:
             event = Event(id="", type="wrong_note", video_time=video_time,
                 window_end=window_end, measure=measure,

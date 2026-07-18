@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { sessionSchema, type Session } from "../../shared/session-schema";
+import { createSessionFixture } from "../../shared/session-fixture";
+import type { Session } from "../../shared/session-schema";
 import { selectPlaybackState } from "./playback-selection";
 
-const fixture = (): Session => sessionSchema.parse(JSON.parse(readFileSync(resolve(process.cwd(), "data/demo-session/analysis.json"), "utf8")));
+const fixture = (): Session => createSessionFixture();
 
 describe("selectPlaybackState", () => {
   it("selects the active artifact measure and event", () => {

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pretty_midi
 
-from .alignment import align_notes, estimate_timing_calibration, initial_pitch_alignment
+from .alignment import TimingCalibration, align_notes, estimate_timing_calibration, initial_pitch_alignment
 from .measures import MeasureMapper, MeasureWindow
 from .media import extract_audio
 from .midi import load_midi_notes
@@ -53,6 +53,8 @@ def _video_measure_windows(
         end = min(duration_seconds, max(0.0, (window.end_time - offset_seconds) / scale))
         if end > start:
             windows.append(MeasureWindow(window.number, round(start, 3), round(end, 3)))
+    if windows and windows[0].start_time > 0:
+        windows[0] = MeasureWindow(windows[0].number, 0.0, windows[0].end_time)
     return tuple(windows)
 
 
@@ -87,8 +89,16 @@ def analyze(
     if not performed:
         raise ValueError("Transcribed MIDI contains no notes.")
 
-    initial = initial_pitch_alignment(reference, performed)
-    calibration = estimate_timing_calibration(reference, performed, initial)
+    if metadata.tempo_scale_override is not None:
+        calibration = TimingCalibration(
+            offset_seconds=-metadata.tempo_scale_override * metadata.clip_offset_seconds,
+            scale=metadata.tempo_scale_override,
+        )
+        excerpt_end = calibration.normalize(metadata.duration_seconds)
+        reference = tuple(note for note in reference if note.start_seconds <= excerpt_end + .001)
+    else:
+        initial = initial_pitch_alignment(reference, performed)
+        calibration = estimate_timing_calibration(reference, performed, initial)
     alignment = align_notes(reference, performed, calibration)
     reference_midi = pretty_midi.PrettyMIDI(str(reference_midi_path))
     mapper = MeasureMapper.from_pretty_midi(reference_midi, metadata.measure_offset)

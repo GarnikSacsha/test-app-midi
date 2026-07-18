@@ -196,13 +196,12 @@ def align_notes(
     """Align with pitch and calibrated onset timing for downstream classification."""
 
     def substitution_cost(expected: NoteEvent, actual: NoteEvent) -> float:
-        if expected.pitch != actual.pitch:
-            return _WRONG_PITCH_COST
         normalized_delta = calibration.normalize(actual.start_seconds) - expected.start_seconds
         timing_cost = min(
             abs(normalized_delta) / _TIMING_TOLERANCE_SECONDS,
             _MAX_TIMING_COST,
         )
-        return timing_cost * _TIMING_COST_WEIGHT
+        pitch_cost = 0.0 if expected.pitch == actual.pitch else _WRONG_PITCH_COST
+        return pitch_cost + timing_cost * _TIMING_COST_WEIGHT
 
     return _global_alignment(reference, performed, substitution_cost)

@@ -21,7 +21,14 @@ def _predict_with_basic_pitch(audio_path: Path) -> tuple[Any, pretty_midi.Pretty
     from basic_pitch import ICASSP_2022_MODEL_PATH
     from basic_pitch.inference import predict
 
-    return predict(str(audio_path), ICASSP_2022_MODEL_PATH)
+    return predict(
+        str(audio_path),
+        ICASSP_2022_MODEL_PATH,
+        onset_threshold=0.4,
+        frame_threshold=0.25,
+        minimum_frequency=40.0,
+        maximum_frequency=900.0,
+    )
 
 
 def transcribe_audio(

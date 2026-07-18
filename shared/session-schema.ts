@@ -25,7 +25,7 @@ const sourceSchema = z.object({ performancePageUrl: z.url(), performanceDownload
 
 export const metadataSchema = z.object({
   title: z.string().min(1), composer: z.string().min(1), workNumber: z.string().min(1), performerOrUploader: z.string().min(1), videoUrl: z.string().min(1),
-  durationSeconds: z.number().positive(), analysisMode: z.enum(["fixture", "basic-pitch"]), timingToleranceMs: z.int().positive(), measureOffset: z.int(), clipOffsetSeconds: z.number(), clipStartSeconds: z.number().nonnegative(), clipEndSeconds: z.number().positive(),
+  durationSeconds: z.number().positive(), analysisMode: z.enum(["fixture", "basic-pitch"]), timingToleranceMs: z.int().positive(), measureOffset: z.int(), clipOffsetSeconds: z.number(), tempoScaleOverride: z.number().positive().nullish(), clipStartSeconds: z.number().nonnegative(), clipEndSeconds: z.number().positive(),
   source: sourceSchema, generatedAt: z.iso.datetime(), versions: z.record(z.string(), z.string())
 }).strict().superRefine((metadata, context) => {
   if (metadata.clipEndSeconds <= metadata.clipStartSeconds) issue(context, ["clipEndSeconds"], "clipEndSeconds must exceed clipStartSeconds");

@@ -11,5 +11,6 @@ analysis/.pytest_cache/
 analysis/**/__pycache__/
 data/source/*.ogv
 data/source/*.wav
+data/demo-session/performance.wav
 .superpowers/
 .worktrees/

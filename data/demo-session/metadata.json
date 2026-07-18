@@ -1,6 +1,36 @@
 {
-  "title": "Prelude No. 1 in C major", "composer": "Johann Sebastian Bach", "workNumber": "BWV 846", "performerOrUploader": "Ratigan", "videoUrl": "/media/performance.mp4", "durationSeconds": 35,
-  "analysisMode": "fixture", "timingToleranceMs": 120, "measureOffset": 0, "clipOffsetSeconds": 0, "clipStartSeconds": 0, "clipEndSeconds": 35,
-  "source": { "performancePageUrl": "https://commons.wikimedia.org/wiki/File:JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv", "performanceDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv", "performanceLicense": "CC BY-SA 3.0", "attribution": "Ratigan", "referencePageUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/", "referenceDownloadUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.mid", "referenceLicense": "Public Domain" },
-  "generatedAt": "2026-07-18T00:00:00.000Z", "versions": { "fixture": "1" }
+  "title": "Prelude No. 1 in C major",
+  "composer": "Johann Sebastian Bach",
+  "workNumber": "BWV 846",
+  "performerOrUploader": "Ratigan",
+  "videoUrl": "/media/performance.mp4",
+  "durationSeconds": 35,
+  "analysisMode": "basic-pitch",
+  "timingToleranceMs": 120,
+  "measureOffset": 0,
+  "clipOffsetSeconds": 0.15,
+  "tempoScaleOverride": 1.231527093596059,
+  "clipStartSeconds": 0,
+  "clipEndSeconds": 35,
+  "source": {
+    "performancePageUrl": "https://commons.wikimedia.org/wiki/File:JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv",
+    "performanceDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/JS_Bach_Pr%C3%A9lude_en_do_majeur.ogv",
+    "performanceLicense": "CC BY-SA 3.0",
+    "attribution": "Ratigan; original recording dated 2004-07-24",
+    "referencePageUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/",
+    "referenceDownloadUrl": "https://www.mutopiaproject.org/ftp/BachJS/BWV846/wtk1-prelude1/wtk1-prelude1.mid",
+    "referenceLicense": "Public Domain"
+  },
+  "generatedAt": "2026-07-18T15:44:12.830989Z",
+  "versions": {
+    "pipeline": "1",
+    "basicPitch": "0.4.0",
+    "prettyMidi": "0.2.11",
+    "imageioFfmpeg": "0.6.0",
+    "calibration": "full-reference-duration / licensed-source-duration; first detected onset 0.15s",
+    "inferenceThresholds": "onset=0.4; frame=0.25; frequency=40-900Hz",
+    "performanceSourceSha256": "b0144ec339a05642371ebfcc06ca449a876e2deea9cb3f27a976ab5b70e11dc4",
+    "referenceMidiSha256": "874e07d0479542971bfceaf420d6117da8d602d89d26eea4610e7dd1ef58bf26",
+    "preparedVideoSha256": "3ea631c51f839d66db6319f15dd8bc7ff9f67cf735bd46957516fc1087fcb390"
+  }
 }

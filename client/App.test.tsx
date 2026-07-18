@@ -1,13 +1,11 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { sessionSchema } from "../shared/session-schema";
+import { createSessionFixture } from "../shared/session-fixture";
 import { App } from "./App";
 
-const fixture = sessionSchema.parse(JSON.parse(readFileSync(resolve(process.cwd(), "data/demo-session/analysis.json"), "utf8")));
+const fixture = createSessionFixture();
 const jsonResponse = (body: unknown, ok = true) => ({ ok, json: vi.fn().mockResolvedValue(body) });
 
 afterEach(() => {

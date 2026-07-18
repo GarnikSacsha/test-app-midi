@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Task 12 verification on 2026-07-18: all 40 offline analysis tests passed. The installed `tempo-analyze` command is available and the integration snapshot proves the full deterministic pipeline without invoking model inference.
+Task 13 verification on 2026-07-18: all 42 offline analysis tests passed. The fixed Wikimedia performance and Mutopia reference were prepared atomically; real Basic Pitch inference completed; the generated `basic-pitch` artifact contains 226 schema-valid corrections (96 wrong, 69 missing, 56 extra, 3 early, and 2 late).
 
 ## Completed
 
@@ -10,13 +10,15 @@ Task 1 established the English-only documentation contract, pinned Node dependen
 
 Task 11 added all five deterministic correction types, tempo/time-signature measure mapping, published scoring, strict Pydantic artifacts, and atomic JSON replacement. Task 12 added atomic Basic Pitch transcription, the installed `tempo-preflight`/`tempo-analyze` commands, one-command orchestration, and a frozen pipeline snapshot that bypasses inference for fast deterministic verification.
 
+Task 13 added fixed-URL atomic downloads, licensed source attribution and checksums, deterministic H.264/AAC preparation, documented calibration/inference thresholds, the real prepared MP4 and MIDI artifacts, and a real generated analysis rather than a fixture.
+
 ## Current
 
-The validated demo session drives both synchronized live review and the continuous post-playback report. The offline pipeline now normalizes and aligns MIDI, classifies pitch and timing corrections, maps them to measures, calculates the published score, and writes a strict artifact atomically.
+The committed real demo session now drives synchronized live review and the continuous post-playback report. Its deterministic analysis is complete and reproducible from the fixed licensed sources.
 
 ## Next
 
-Prepare the fixed licensed performance and reference assets, run real Basic Pitch inference, and inspect the generated corrections.
+Add Playwright coverage and Railway configuration, finish handoff documentation, then run the full local quality gate and deployment smoke test.
 
 ## Blockers
 

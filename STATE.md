@@ -2,7 +2,7 @@
 
 ## Shared deterministic contract
 
-The repository now defines strict Zod contracts for version-1 analysis sessions and coaching feedback. A deterministic, clearly labelled `fixture` session for the prepared Bach clip lives in `data/demo-session/`; it is not Basic Pitch output. The metadata and analysis artifacts are schema-validated, and Gemini feedback wording has a separately validated fallback shape.
+The repository defines strict Zod contracts for version-1 analysis sessions and coaching feedback. `data/demo-session/` now contains real Basic Pitch output for the prepared Bach clip, the downloaded public-domain reference MIDI, checksums, documented thresholds/calibration, and strict generated analysis. Gemini feedback wording has a separately validated fallback shape.
 
 Published overall accuracy is deterministic: it is `round(0.7 × noteAccuracy + 0.3 × timingAccuracy, 1 decimal place)`.
 
@@ -29,3 +29,5 @@ Requirements are owned by [REQ.md](REQ.md), temporary progress by [STATUS.md](ST
 The Python package normalizes all MIDI instruments into immutable note events, performs a pitch-first global alignment, estimates a robust affine timing calibration, and runs a calibrated pitch-and-timing alignment. It classifies only the five contract event types, maps reference time through tempo and time-signature changes to one-based measures, calculates the published 70/30 note/timing score, validates the camel-case artifact with strict Pydantic models, and atomically replaces an output only after successfully reading it back.
 
 The installed `tempo-analyze` command runs preflight, normalized WAV extraction, Basic Pitch transcription, alignment, classification, scoring, schema validation, and atomic artifact output. Supplying `--transcribed-midi` skips inference without skipping any deterministic stage; this is used by the stable integration snapshot. Transcribed MIDI is also validated before atomically replacing the previous artifact.
+
+`tempo-prepare-demo` downloads only the fixed Wikimedia Commons performance and Mutopia reference URLs, writes both atomically, prepares a 35-second H.264/AAC MP4 with bundled FFmpeg, records SHA-256 checksums, and preserves previous assets on failure. The source recording is exceptionally low bitrate/resolution, so the real Basic Pitch result is intentionally presented as an MVP limitation rather than being hand-corrected or supplemented with synthetic events.

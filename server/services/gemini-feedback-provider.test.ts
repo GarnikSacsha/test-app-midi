@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { sessionSchema } from "../../shared/session-schema.js";
+import { createSessionFixture } from "../../shared/session-fixture.js";
 import { createGeminiFeedbackProvider, buildCoachPrompt, type GeminiClient } from "./gemini-feedback-provider.js";
 
-const { default: sessionData } = await import("../../data/demo-session/analysis.json", { with: { type: "json" } });
-const session = sessionSchema.parse(sessionData);
+const session = createSessionFixture();
 
 describe("Gemini feedback provider", () => {
   it("sends a bounded structured JSON request and parses the response", async () => {

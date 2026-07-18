@@ -5,12 +5,12 @@ import request from "supertest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.js";
 import type { AnalysisRepository } from "./repositories/analysis-repository.js";
+import { createSessionFixture } from "../shared/session-fixture.js";
 import { sessionSchema, type Session } from "../shared/session-schema.js";
 import { feedbackResponseSchema } from "../shared/feedback-schema.js";
 import type { FeedbackService } from "./services/feedback-service.js";
 
-const { default: fixtureData } = await import("../data/demo-session/analysis.json", { with: { type: "json" } });
-const fixture = sessionSchema.parse(fixtureData);
+const fixture = createSessionFixture();
 
 const repositoryWith = (getSession: AnalysisRepository["getSession"]): AnalysisRepository => ({ getSession });
 const feedback = { headline: "Coach", summary: "Summary", strengths: ["Strength"], focusAreas: ["Focus"], nextPracticeSteps: ["Step"], source: "fallback" as const };

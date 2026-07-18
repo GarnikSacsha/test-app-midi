@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { feedbackSchema } from "../../shared/feedback-schema.js";
+import { createSessionFixture } from "../../shared/session-fixture.js";
 import { sessionSchema } from "../../shared/session-schema.js";
 import { createFeedbackService, type FeedbackProvider } from "./feedback-service.js";
 
-const { default: sessionData } = await import("../../data/demo-session/analysis.json", { with: { type: "json" } });
-const session = sessionSchema.parse(sessionData);
+const session = createSessionFixture();
 const fallback = feedbackSchema.parse({ headline: "Fallback", summary: "Fallback summary", strengths: ["A strength"], focusAreas: ["A focus"], nextPracticeSteps: ["A step"] });
 const generated = { headline: "Coach", summary: "Good work", strengths: ["Steady pulse"], focusAreas: ["Measure 2"], nextPracticeSteps: ["Practice slowly"] };
 
