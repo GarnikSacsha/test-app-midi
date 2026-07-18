@@ -9,6 +9,9 @@ Read `AGENTS.md`, `CONTEXT.md`, `REQ.md`, `STATE.md`, and `STATUS.md` in that or
 - `pnpm typecheck` checks TypeScript without emitting files.
 - `pnpm build` builds the client and server.
 - `pnpm test:e2e` runs Playwright when browser tests exist.
+- `analysis/.venv/Scripts/tempo-prepare-demo` downloads and prepares the fixed licensed demo assets.
+- `analysis/.venv/Scripts/tempo-analyze --video public/media/performance.mp4 --reference data/demo-session/reference.mid --metadata data/demo-session/metadata.json --output data/demo-session` regenerates the real analysis.
+- `analysis/.venv/Scripts/python -m pytest analysis/tests -q` runs the deterministic pipeline suite.
 
 ## Architecture invariants
 

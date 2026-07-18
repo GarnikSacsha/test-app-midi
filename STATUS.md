@@ -2,7 +2,7 @@
 
 ## Last verified
 
-Task 13 verification on 2026-07-18: all 42 offline analysis tests passed. The fixed Wikimedia performance and Mutopia reference were prepared atomically; real Basic Pitch inference completed; the generated `basic-pitch` artifact contains 226 schema-valid corrections (96 wrong, 69 missing, 56 extra, 3 early, and 2 late).
+Task 14 local quality gate on 2026-07-18: 42 Python tests passed; 72 Vitest tests in 11 files passed; TypeScript typecheck passed; production client/server build passed; the Playwright review/report smoke test passed; and the production server returned health 200, session 200, and media 206 with `Content-Range: bytes 0-1023/226182`.
 
 ## Completed
 
@@ -12,14 +12,16 @@ Task 11 added all five deterministic correction types, tempo/time-signature meas
 
 Task 13 added fixed-URL atomic downloads, licensed source attribution and checksums, deterministic H.264/AAC preparation, documented calibration/inference thresholds, the real prepared MP4 and MIDI artifacts, and a real generated analysis rather than a fixture.
 
+Task 14 added an isolated stable unit-test session, bounded Gemini representative facts for the real artifact, Playwright browser coverage, production-default static serving, Railpack/Railway configuration, and complete setup/analysis/test/deployment/demo documentation.
+
 ## Current
 
-The committed real demo session now drives synchronized live review and the continuous post-playback report. Its deterministic analysis is complete and reproducible from the fixed licensed sources.
+The local MVP and handoff package are complete and pass the full quality gate. The real demo session drives synchronized live review, the continuous report, and Gemini-or-fallback coaching.
 
 ## Next
 
-Add Playwright coverage and Railway configuration, finish handoff documentation, then run the full local quality gate and deployment smoke test.
+Push the completed main branch, let the connected Railway project deploy it, verify the public URL and Gemini/fallback paths, and record the under-four-minute submission walkthrough.
 
 ## Blockers
 
-None.
+Public Railway smoke testing and the recording require the authenticated Railway project/public URL and cannot be proven by the local repository alone.

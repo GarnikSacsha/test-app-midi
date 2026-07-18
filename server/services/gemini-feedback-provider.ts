@@ -26,7 +26,10 @@ type EventFact = Pick<Session["events"][number], "type" | "measure" | "expected"
 
 const groupErrorFacts = (session: Session) => {
   const byMeasure = new Map<number, Map<EventFact["type"], EventFact[]>>();
-  for (const event of session.events) {
+  const representativeEvents = (["wrong_note", "missing_note", "extra_note", "timing_early", "timing_late"] as const)
+    .flatMap((type) => session.events.filter((event) => event.type === type).slice(0, 4))
+    .sort((left, right) => left.videoTime - right.videoTime || (left.id < right.id ? -1 : 1));
+  for (const event of representativeEvents) {
     const fact: EventFact = { type: event.type, measure: event.measure, expected: event.expected, actual: event.actual, timingDeltaMs: event.timingDeltaMs, explanation: event.explanation };
     const byType = byMeasure.get(event.measure) ?? new Map<EventFact["type"], EventFact[]>();
     const facts = byType.get(event.type) ?? [];
@@ -47,7 +50,8 @@ export const buildCoachPrompt = (session: Session) => [
   "Do not recalculate metrics. Do not invent notes, measures, timing, or numerical claims. Do not change the facts below.",
   `Work: ${session.metadata.title} by ${session.metadata.composer}; ${session.metadata.workNumber}.`,
   `Immutable summary metrics: ${JSON.stringify(session.summary)}.`,
-  `Deterministic error facts grouped by measure and event type: ${JSON.stringify(groupErrorFacts(session))}`,
+  `Immutable error counts by type: ${JSON.stringify(Object.fromEntries(["wrong_note", "missing_note", "extra_note", "timing_early", "timing_late"].map((type) => [type, session.events.filter((event) => event.type === type).length])))}.`,
+  `Representative deterministic error facts grouped by measure and event type: ${JSON.stringify(groupErrorFacts(session))}`,
   "Write a short English coaching summary grounded solely in these immutable facts."
 ].join("\n");
 
