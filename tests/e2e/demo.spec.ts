@@ -5,11 +5,17 @@ test("reviews a synchronized correction and opens the continuous report", async 
   await page.getByRole("button", { name: "Start performance review" }).click();
   await page.getByRole("button", { name: "Measure 28" }).click();
   await expect(page.getByText("Expected note")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Review this correction" })).toBeVisible();
+  await page.getByRole("button", { name: "Review this correction" }).click();
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => Number.isFinite(video.duration) && video.duration > 0), { timeout: 15_000 })
+    .toBe(true);
 
-  await page.locator("video").evaluate((video: HTMLVideoElement) => {
-    video.dispatchEvent(new Event("ended"));
+  await page.locator("video").evaluate(async (video: HTMLVideoElement) => {
+    video.currentTime = Math.max(video.duration - 0.1, 0);
+    if (video.seeking) await new Promise<void>((resolve) => video.addEventListener("seeked", () => resolve(), { once: true }));
+    await video.play();
   });
+  await expect.poll(() => page.locator("video").evaluate((video: HTMLVideoElement) => video.ended)).toBe(true);
 
   await expect(page.getByRole("heading", { name: "Your review" })).toBeVisible();
   await expect(page.getByText("Overall accuracy")).toBeVisible();

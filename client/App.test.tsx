@@ -51,6 +51,8 @@ describe("App", () => {
   it("shows a signed timing delta and seeks from measures and corrections", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(fixture)));
     const { user, video } = await startReview();
+    const play = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(video, "play", { configurable: true, value: play });
     setVideoTime(video, 20);
     expect(screen.getByText("+150 ms late")).toBeVisible();
 
@@ -59,6 +61,7 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Review this correction" })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Review this correction" }));
     expect(video.currentTime).toBe(11);
+    expect(play).toHaveBeenCalledOnce();
   });
 
   it("shows media recovery, back navigation, and an ended completion seam without unmounting video", async () => {

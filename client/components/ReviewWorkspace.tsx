@@ -48,7 +48,7 @@ export function ReviewWorkspace({ session, onBack, focusOnMount }: { session: Se
       <div className="review-grid"><div className="video-column"><PerformancePlayer src={session.metadata.videoUrl} videoRef={player.videoRef} />
         {player.mediaError && <div className="video-error" role="alert"><p>{player.mediaError}</p><button className="text-button" type="button" onClick={player.retry}>Retry video</button></div>}
         {player.hasEnded && <p className="completion-seam" role="status"><strong>Performance complete</strong></p>}
-      </div><CurrentCorrection event={playback.activeEvent ?? playback.nextEvent} measure={playback.activeMeasure} onReview={player.seekTo} /></div>
+      </div><CurrentCorrection event={playback.activeEvent ?? playback.nextEvent} measure={playback.activeMeasure} onReview={player.reviewAt} /></div>
       <MeasureRail activeMeasure={playback.activeMeasure} measures={session.measures} onSeek={(measure) => player.seekTo(measure.startTime)} />
       {player.hasEnded && <FinalReport feedback={feedback?.sessionId === session.id ? feedback.result : null} onReviewMeasure={(number) => {
         const measure = session.measures.find((item) => item.number === number);

@@ -2,7 +2,9 @@
 
 ## Last verified
 
-Gemini completion quality gate on 2026-07-20: 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; the Playwright synchronized measure-28 review/report scenario passed; and both the local production and public Railway feedback endpoints returned `source: "gemini"` with the full immutable-facts prompt. The adapter now requests minimal Gemini 3.5 Flash thinking and allows 2,048 output tokens, preventing reasoning from consuming the structured coaching response. The deterministic Python suite was not rerun because the local `analysis/.venv` is absent; its last verified result remains 44 passing tests on 2026-07-19.
+Correction-review quality gate on 2026-07-20: a focused integration test reproduced that `Review this correction` sought without calling native `play()`, then passed after the player gained a correction-specific seek-and-play action. All 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; and the Playwright measure-28 scenario clicked the correction action, confirmed playback, completed the real video, and opened the continuous report through the deterministic feedback fallback. The red-to-green evidence is recorded in `outputs/bug-reproducer-report.md`.
+
+Gemini completion remains verified: both the local production and public Railway feedback endpoints returned `source: "gemini"` with the full immutable-facts prompt. The adapter requests minimal Gemini 3.5 Flash thinking and allows 2,048 output tokens, preventing reasoning from consuming the structured coaching response. The deterministic Python suite was not rerun because the local `analysis/.venv` is absent; its last verified result remains 44 passing tests on 2026-07-19.
 
 The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings. Public Railway verification passed for health, genuine Gemini coaching, session delivery, MP4 byte-range delivery, measure-28 wrong-note review, final metrics, and the reconstructed-reference disclosure.
 
@@ -18,7 +20,7 @@ Task 14 added an isolated stable unit-test session, bounded Gemini representativ
 
 ## Current
 
-The friend-provided video now drives the complete deployed prepared session, synchronized corrections, measure rail, deterministic final report, and genuine Gemini coaching with a validated fallback. The UI discloses that the score-like reference was reconstructed from the recording and should be interpreted as an MVP estimate.
+The friend-provided video now drives the complete deployed prepared session, synchronized corrections, actionable correction replay, measure rail, deterministic final report, and genuine Gemini coaching with a validated fallback. The UI discloses that the score-like reference was reconstructed from the recording and should be interpreted as an MVP estimate.
 
 ## Next
 

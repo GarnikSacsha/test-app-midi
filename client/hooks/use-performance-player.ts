@@ -8,6 +8,7 @@ export interface PerformancePlayerState {
   hasEnded: boolean;
   mediaError: string | null;
   seekTo: (seconds: number) => void;
+  reviewAt: (seconds: number) => void;
   retry: () => void;
 }
 
@@ -66,6 +67,12 @@ export const usePerformancePlayer = (): PerformancePlayerState => {
     if (target < maximum) setHasEnded(false);
   }, [video]);
 
+  const reviewAt = useCallback((seconds: number) => {
+    if (!Number.isFinite(seconds) || !video) return;
+    seekTo(seconds);
+    void video.play().catch(() => undefined);
+  }, [seekTo, video]);
+
   const retry = useCallback(() => {
     if (!video) return;
     setMediaError(null);
@@ -73,5 +80,5 @@ export const usePerformancePlayer = (): PerformancePlayerState => {
     video.load();
   }, [video]);
 
-  return { videoRef: setVideo, currentTime, duration, isPlaying, hasEnded, mediaError, seekTo, retry };
+  return { videoRef: setVideo, currentTime, duration, isPlaying, hasEnded, mediaError, seekTo, reviewAt, retry };
 };
