@@ -1,9 +1,9 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import type { Session } from "../../shared/session-schema.js";
 import type { FeedbackProvider } from "./feedback-service.js";
 
 export interface GeminiClient {
-  generateContent(request: { model: string; contents: string; config: { responseMimeType: "application/json"; responseJsonSchema: object; maxOutputTokens: number; abortSignal: AbortSignal } }): Promise<{ text?: string }>;
+  generateContent(request: { model: string; contents: string; config: { responseMimeType: "application/json"; responseJsonSchema: object; thinkingConfig: { thinkingLevel: ThinkingLevel }; maxOutputTokens: number; abortSignal: AbortSignal } }): Promise<{ text?: string }>;
 }
 
 interface GeminiFeedbackProviderOptions {
@@ -60,7 +60,13 @@ export const createGeminiFeedbackProvider = ({ client, model = "gemini-3.5-flash
     const response = await client.generateContent({
       model,
       contents: buildCoachPrompt(session),
-      config: { responseMimeType: "application/json", responseJsonSchema, maxOutputTokens: 700, abortSignal: signal }
+      config: {
+        responseMimeType: "application/json",
+        responseJsonSchema,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+        maxOutputTokens: 2_048,
+        abortSignal: signal
+      }
     });
     return JSON.parse(response.text ?? "");
   }

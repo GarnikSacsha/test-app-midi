@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("reviews a synchronized correction and opens the continuous report", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Start performance review" }).click();
-  await page.getByRole("button", { name: "Measure 01" }).click();
+  await page.getByRole("button", { name: "Measure 28" }).click();
   await expect(page.getByText("Expected note")).toBeVisible();
   await expect(page.getByRole("button", { name: "Review this correction" })).toBeVisible();
 

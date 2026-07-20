@@ -14,7 +14,8 @@ describe("Gemini feedback provider", () => {
     expect(request.model).toBe("test-model");
     expect(request.config.responseMimeType).toBe("application/json");
     expect(request.config.responseJsonSchema).toMatchObject({ properties: { headline: { type: "string" } } });
-    expect(request.config.maxOutputTokens).toBeLessThanOrEqual(700);
+    expect(request.config.thinkingConfig).toEqual({ thinkingLevel: "MINIMAL" });
+    expect(request.config.maxOutputTokens).toBe(2_048);
     expect(request.config.abortSignal).toBeInstanceOf(AbortSignal);
   });
 

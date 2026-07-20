@@ -2,7 +2,9 @@
 
 ## Last verified
 
-Friend-video demo quality gate on 2026-07-19: 44 Python tests passed; 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; and the Playwright synchronized review/report scenario passed. The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings. Public Railway verification passed for health 200, session 200, MP4 byte-range 206, measure-28 wrong-note review, final metrics, and the reconstructed-reference disclosure.
+Gemini completion quality gate on 2026-07-20: 74 Vitest tests in 11 files passed; TypeScript typecheck passed; the production client/server build passed; the Playwright synchronized measure-28 review/report scenario passed; and the local production feedback endpoint returned `source: "gemini"` with the full immutable-facts prompt. The adapter now requests minimal Gemini 3.5 Flash thinking and allows 2,048 output tokens, preventing reasoning from consuming the structured coaching response. The deterministic Python suite was not rerun because the local `analysis/.venv` is absent; its last verified result remains 44 passing tests on 2026-07-19.
+
+The generated session uses the 52-second performer-provided MP4, a 347-note Basic Pitch transcription, and a reproducible 344-note reconstructed reference. It reports 94.4% overall accuracy, 93.7% note accuracy, 96.1% timing accuracy, and 35 total findings across 33 measures, including one wrong-note and 13 timing findings. The previously deployed Railway revision remains healthy but will continue returning fallback coaching until this Gemini configuration fix is deployed.
 
 ## Completed
 
@@ -16,12 +18,12 @@ Task 14 added an isolated stable unit-test session, bounded Gemini representativ
 
 ## Current
 
-The friend-provided video now drives the complete prepared session, synchronized corrections, measure rail, deterministic final report, and Gemini-or-fallback coaching. The UI discloses that the score-like reference was reconstructed from the recording and should be interpreted as an MVP estimate.
+The friend-provided video now drives the complete prepared session, synchronized corrections, measure rail, deterministic final report, and Gemini-or-fallback coaching. Local production verification confirms genuine Gemini coaching, while strict validation and the committed fallback still protect the report from provider failures. The UI discloses that the score-like reference was reconstructed from the recording and should be interpreted as an MVP estimate.
 
 ## Next
 
-Synchronize the verified local `GEMINI_API_KEY` into the Railway service, confirm `source: "gemini"`, then record the submission walkthrough.
+Deploy the verified Gemini configuration fix, confirm public `source: "gemini"`, then record the submission walkthrough.
 
 ## Blockers
 
-The live Railway coaching endpoint currently returns the validated fallback even though the same full structured request succeeds with the local key in 3.2 seconds. The Railway `GEMINI_API_KEY` must be replaced with the verified local value; transmitting that secret requires explicit user confirmation. A score-authoritative product would also require the original MusicXML or MIDI instead of the disclosed reconstructed reference.
+The Railway CLI is not installed locally, so deployment depends on the repository's existing GitHub-to-Railway integration or Railway dashboard access. A score-authoritative product would also require the original MusicXML or MIDI instead of the disclosed reconstructed reference.
