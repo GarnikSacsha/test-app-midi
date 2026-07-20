@@ -3,7 +3,7 @@ import type { Session } from "../../shared/session-schema.js";
 import type { FeedbackProvider } from "./feedback-service.js";
 
 export interface GeminiClient {
-  generateContent(request: { model: string; contents: string; config: { responseMimeType: "application/json"; responseJsonSchema: object; thinkingConfig: { thinkingLevel: ThinkingLevel }; maxOutputTokens: number; abortSignal: AbortSignal } }): Promise<{ text?: string }>;
+  generateContent(request: { model: string; contents: string; config: { responseMimeType: "application/json"; responseJsonSchema: object; thinkingConfig: { thinkingLevel: ThinkingLevel }; maxOutputTokens: number; httpOptions: { retryOptions: { attempts: number } }; abortSignal: AbortSignal } }): Promise<{ text?: string }>;
 }
 
 interface GeminiFeedbackProviderOptions {
@@ -65,6 +65,7 @@ export const createGeminiFeedbackProvider = ({ client, model = "gemini-3.5-flash
         responseJsonSchema,
         thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
         maxOutputTokens: 2_048,
+        httpOptions: { retryOptions: { attempts: 1 } },
         abortSignal: signal
       }
     });

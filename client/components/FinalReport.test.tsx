@@ -25,14 +25,14 @@ describe("FinalReport", () => {
     expect(review).toHaveBeenCalledWith(2);
   });
 
-  it("renders every coach field and gently labels fallback guidance", () => {
+  it("renders every coach field without exposing fallback implementation details", () => {
     render(<FinalReport session={session} onReviewMeasure={vi.fn()} feedback={{ source: "fallback", headline: "Steady work", summary: "Keep listening.", strengths: ["Pulse"], focusAreas: ["Notes"], nextPracticeSteps: ["Slow practice"] }} />);
     expect(screen.getByText("Steady work")).toBeVisible();
     expect(screen.getByText("Keep listening.")).toBeVisible();
     expect(screen.getByText("Strengths")).toBeVisible();
     expect(screen.getByText("Focus areas")).toBeVisible();
     expect(screen.getByText("Next practice steps")).toBeVisible();
-    expect(screen.getByText("Guidance from Tempo's prepared coach notes.")).toBeVisible();
+    expect(screen.queryByText("Guidance from Tempo's prepared coach notes.")).not.toBeInTheDocument();
   });
 
   it("discloses when the demo reference was reconstructed from the recording", () => {

@@ -99,6 +99,13 @@ describe("analysis session contract", () => {
     const root = resolve(import.meta.dirname, "..");
     expect(sessionSchema.safeParse(JSON.parse(readFileSync(resolve(root, "data/demo-session/analysis.json"), "utf8"))).success).toBe(true);
     expect(sessionSchema.safeParse({ ...validSession(), metadata: JSON.parse(readFileSync(resolve(root, "data/demo-session/metadata.json"), "utf8")) }).success).toBe(true);
-    expect(feedbackSchema.safeParse(JSON.parse(readFileSync(resolve(root, "data/demo-session/fallback-feedback.json"), "utf8"))).success).toBe(true);
+    const preparedFeedback = feedbackSchema.parse(JSON.parse(readFileSync(resolve(root, "data/demo-session/fallback-feedback.json"), "utf8")));
+    const preparedCopy = JSON.stringify(preparedFeedback);
+    expect(preparedCopy).toContain("94.4%");
+    expect(preparedCopy).toContain("96.1%");
+    expect(preparedCopy).toContain("93.7%");
+    expect(preparedCopy).toContain("measure 28");
+    expect(preparedCopy).toContain("D#2");
+    expect(preparedCopy).toContain("B2");
   });
 });

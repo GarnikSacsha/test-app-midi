@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "status": "FIX_PROVEN",
-  "reason": "The same focused App integration test changed from failing to passing, and the full unit, type, build, browser, media, and production smoke checks passed.",
+  "reason": "The same four focused tests changed from failing to passing; the full unit, type, build, production, and browser checks passed.",
   "reproduction": "confirmed",
   "full_suite": "passed",
   "same_command": true,
   "before": {
-    "command": ["pnpm", "vitest", "run", "client/App.test.tsx"],
+    "command": ["pnpm", "vitest", "run", "server/services/gemini-feedback-provider.test.ts", "client/components/FinalReport.test.tsx", "client/api/feedback-api.test.ts", "shared/session-schema.test.ts"],
     "exit_code": 1,
     "timed_out": false,
-    "duration_ms": null,
-    "stdout": "client/App.test.tsx: 1 failed, 9 passed. After clicking Review measure 02, the video sought to 8 seconds but the Your review heading was no longer present.",
-    "stderr": "TestingLibraryElementError: Unable to find role=heading and name Your review."
+    "duration_ms": 9800,
+    "stdout": "Four test files failed: the Gemini request lacked one-attempt HTTP retry configuration, fallback implementation copy remained visible, the browser fallback used a generic headline, and the committed fallback omitted exact 94.4%, 96.1%, 93.7%, measure 28, D#2, and B2 facts. 4 failed, 25 passed.",
+    "stderr": ""
   },
   "after": {
-    "command": ["pnpm", "vitest", "run", "client/App.test.tsx"],
+    "command": ["pnpm", "vitest", "run", "server/services/gemini-feedback-provider.test.ts", "client/components/FinalReport.test.tsx", "client/api/feedback-api.test.ts", "shared/session-schema.test.ts"],
     "exit_code": 0,
     "timed_out": false,
-    "duration_ms": 8000,
-    "stdout": "client/App.test.tsx: 10 tests passed. The completed report and Coach content remained visible after Review measure 02 sought the video to 8 seconds.",
+    "duration_ms": 7100,
+    "stdout": "All 4 focused test files passed; 29 tests passed.",
     "stderr": ""
   }
 }

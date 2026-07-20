@@ -12,7 +12,7 @@ describe("loadFeedback", () => {
 
   it("uses safe bundled wording when the request or response is invalid", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network")));
-    await expect(loadFeedback()).resolves.toMatchObject({ source: "fallback", headline: "A thoughtful start with two clear details to refine." });
+    await expect(loadFeedback()).resolves.toMatchObject({ source: "fallback", headline: "Great Effort on Your Technical Demo!" });
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: vi.fn().mockResolvedValue({ headline: "invalid" }) }));
     await expect(loadFeedback()).resolves.toMatchObject({ source: "fallback" });
   });
