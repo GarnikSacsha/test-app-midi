@@ -14,9 +14,12 @@ interface FeedbackSubscription { sessionId: string; promise: Promise<FeedbackRes
 export function ReviewWorkspace({ session, onBack, focusOnMount }: { session: Session; onBack: () => void; focusOnMount: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const activeSessionId = useRef<string | null>(null);
+  const completionSessionId = useRef(session.id);
   const feedbackSubscription = useRef<FeedbackSubscription | null>(null);
   const [feedback, setFeedback] = useState<{ sessionId: string; result: FeedbackResponse } | null>(null);
   const player = usePerformancePlayer();
+  const [completedSessionId, setCompletedSessionId] = useState<string | null>(player.hasEnded ? session.id : null);
+  const hasCompletedPlayback = completedSessionId === session.id;
   const playback = selectPlaybackState(session, player.currentTime);
   useEffect(() => { if (focusOnMount) headingRef.current?.focus(); }, [focusOnMount]);
   useEffect(() => {
@@ -26,7 +29,15 @@ export function ReviewWorkspace({ session, onBack, focusOnMount }: { session: Se
     setFeedback(null);
   }, [session.id]);
   useEffect(() => {
-    if (!player.hasEnded) return;
+    if (completionSessionId.current !== session.id) {
+      completionSessionId.current = session.id;
+      setCompletedSessionId(null);
+      return;
+    }
+    if (player.hasEnded) setCompletedSessionId(session.id);
+  }, [player.hasEnded, session.id]);
+  useEffect(() => {
+    if (!hasCompletedPlayback) return;
     let subscription = feedbackSubscription.current;
     if (!subscription || subscription.sessionId !== session.id) {
       const createdSubscription: FeedbackSubscription = { sessionId: session.id, promise: Promise.resolve(loadFeedback()) };
@@ -40,7 +51,7 @@ export function ReviewWorkspace({ session, onBack, focusOnMount }: { session: Se
       if (active && feedbackSubscription.current === subscription) setFeedback({ sessionId: session.id, result });
     });
     return () => { active = false; };
-  }, [player.hasEnded, session.id]);
+  }, [hasCompletedPlayback, session.id]);
   return <main className="app-shell">
     <header className="site-header" aria-label="Tempo"><a className="wordmark" href="#workspace">Tempo</a><span className="header-context">Performance review</span></header>
     <section className="review-workspace" id="workspace" aria-labelledby="workspace-title">
@@ -50,7 +61,7 @@ export function ReviewWorkspace({ session, onBack, focusOnMount }: { session: Se
         {player.hasEnded && <p className="completion-seam" role="status"><strong>Performance complete</strong></p>}
       </div><CurrentCorrection event={playback.activeEvent ?? playback.nextEvent} measure={playback.activeMeasure} onReview={player.reviewAt} /></div>
       <MeasureRail activeMeasure={playback.activeMeasure} measures={session.measures} onSeek={(measure) => player.seekTo(measure.startTime)} />
-      {player.hasEnded && <FinalReport feedback={feedback?.sessionId === session.id ? feedback.result : null} onReviewMeasure={(number) => {
+      {hasCompletedPlayback && <FinalReport feedback={feedback?.sessionId === session.id ? feedback.result : null} onReviewMeasure={(number) => {
         const measure = session.measures.find((item) => item.number === number);
         if (measure) player.seekTo(measure.startTime);
       }} session={session} />}

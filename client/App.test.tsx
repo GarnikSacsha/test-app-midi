@@ -87,7 +87,8 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Review measure 02" }));
     expect(video.currentTime).toBe(8);
-    expect(screen.queryByRole("heading", { name: "Your review" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Your review" })).toBeVisible();
+    expect(screen.getByText("Coach")).toBeVisible();
     setVideoTime(video, 35, "ended");
     expect(await screen.findByText("Coach")).toBeVisible();
     expect(fetchMock.mock.calls.filter(([url]) => url === "/api/sessions/demo/feedback")).toHaveLength(1);

@@ -2,31 +2,31 @@
 
 ## ✅ FIX_PROVEN — Bug reproduced and fix proven
 
-> The same focused App integration test changed from failing to passing, and the full unit, type, build, and browser checks passed.
+> The same focused App integration test changed from failing to passing, and the full unit, type, build, browser, media, and production smoke checks passed.
 
 **Project:** Tempo piano performance analysis MVP  
-**Bug:** Review this correction appears to do nothing while the video is paused  
+**Bug:** Completed AI review disappears when a measure is selected
+
 **Environment:** Windows, Node.js 24.11.1, React 19.2.7, Vitest 4.1.10, Playwright 1.61.1  
 **Generated:** 2026-07-20
 
 ## Original report
 
-The user reported that clicking Review this correction produced no visible result in the deployed synchronized review workspace.
+After the AI summary appears at the end of the full performance, clicking any measure makes the entire summary disappear. The summary must stay hidden before the first full completion, then remain visible during measure and correction review.
 
 | Contract | Expected | Actual |
 |---|---|---|
-| Observed behavior | Clicking Review this correction seeks to the event and resumes the native video so the learner can replay it. | The click only assigned currentTime; when already near the event and paused, it produced no visible playback response. |
+| Observed behavior | The final review is hidden before the first complete playback and remains visible after completion while the learner seeks to any measure. | Selecting a measure called seekTo, which reset hasEnded to false and immediately unmounted the final review. |
 
 ## Minimal reproduction
 
-The App integration test mounts the real workspace, pauses on a correction, clicks Review this correction, and observes currentTime and a mocked native play method.
+The App integration test completes the prepared video, waits for Coach feedback, clicks Review measure 02, confirms the video seeks to 8 seconds, and then requires the completed review to remain visible.
 
-**Confirming signal:** currentTime changed to 11 seconds, but video.play was called zero times.
+**Confirming signal:** The video sought correctly, but Testing Library could no longer find the Your review heading.
 
 ### Reproduction files approved at Gate 1
 
-- [App.test.tsx](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/client/App.test.tsx:53>) — Approved regression assertion proving the correction action must call native play.
-- [demo.spec.ts](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/tests/e2e/demo.spec.ts:3>) — Approved browser scenario confirming the correction button starts the real video.
+- [App.test.tsx](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/client/App.test.tsx:88>) — Approved regression assertions require the completed review and Coach content to remain visible after measure review.
 
 ## Red to green evidence
 
@@ -34,46 +34,47 @@ The App integration test mounts the real workspace, pauses on a correction, clic
 |---|---:|---:|
 | Exit code | 1 | 0 |
 | Timed out | False | False |
-| Duration | 9,700 ms | 7,600 ms |
+| Duration | — ms | 8,000 ms |
 | Same command | — | True |
 | Broader suite | — | passed |
 
 ### Before — failing evidence
 
 ```text
-client/App.test.tsx: 1 failed, 9 passed. AssertionError: expected video.play to be called once, but got 0 times.
+TestingLibraryElementError: Unable to find role=heading and name Your review.
 ```
 
 ### After — fixed evidence
 
 ```text
-client/App.test.tsx: 10 tests passed. The correction action sought to the event and called video.play once.
+client/App.test.tsx: 10 tests passed. The completed report and Coach content remained visible after Review measure 02 sought the video to 8 seconds.
 ```
 
 ## Root cause
 
-ReviewWorkspace passed the generic seekTo callback to CurrentCorrection. The player had no correction-specific action that combined seeking with native playback.
+ReviewWorkspace used the transient player.hasEnded flag both to request feedback and to render FinalReport. Every measure review seeks before the media duration, and seekTo intentionally clears hasEnded, so the report was unmounted.
 
 ## Approved fix
 
-Added reviewAt(seconds) to the performance-player hook and connected only Review this correction to it. Measure and report navigation remain seek-only.
+Added a session-scoped completion latch in ReviewWorkspace. The latch is set after the first ended event and remains true during later seeks; feedback loading and FinalReport visibility use the latch while the small Performance complete seam still reflects the live ended state.
 
-**Why this is causal:** The new callback preserves the existing seek and immediately calls the same mounted video's play method from the user click.
+**Why this is causal:** Measure review may continue clearing the transient media-ended flag, but it no longer clears the session completion fact that controls the final report.
 
 ### Production files approved at Gate 2
 
-- [use-performance-player.ts](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/client/hooks/use-performance-player.ts:69>) — Adds the correction-specific seek-and-play action.
-- [ReviewWorkspace.tsx](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/client/components/ReviewWorkspace.tsx:51>) — Wires Review this correction to the new action.
+- [ReviewWorkspace.tsx](<C:/Users/Денис/Desktop/Всякое вайбкодинг/Тестовое задание музыкальное/client/components/ReviewWorkspace.tsx:17>) — Adds the session-scoped completion latch and uses it for feedback and final-report visibility.
 
 ## Verification
 
 | Check | Status | Evidence |
 |---|---|---|
-| Focused regression | ✅ passed | Same test red before and green after. |
+| Focused regression | ✅ passed | Same App integration test red before and green after; 10 tests passed. |
 | Vitest | ✅ passed | 74 tests in 11 files passed. |
 | TypeScript | ✅ passed | pnpm typecheck passed. |
 | Production build | ✅ passed | pnpm build passed. |
-| Playwright | ✅ passed | Real correction click started playback and the continuous report opened. |
+| Playwright | ✅ passed | The real prepared video completed and the continuous report opened. |
+| Redacted media | ✅ passed | 52.07-second 464x848 H.264 MP4 inspected at 20 and 48 seconds; copied AAC stream retained MD5 556ed24405279a6e010fa1016b640c4d. |
+| Production smoke | ✅ passed | Health and session returned 200; updated MP4 byte range returned 206. |
 
 ## Reproduce
 
@@ -95,15 +96,17 @@ $env:GEMINI_API_KEY=' '; pnpm test:e2e
 
 ## Limitations
 
-- The focused test mocks native play; Playwright separately covers the real Chromium media element.
+- The focused regression uses the browser media mock for deterministic seeking; Playwright separately exercises the real Chromium media element.
+- The subtitle redaction is a fixed-area visual mask tailored to this single prepared demo video.
 
 ## Residual risks
 
-- A browser-level play rejection is safely contained and native controls remain available.
+- A future multi-session product must continue associating completion with the active session identifier.
 
 ## Notes
 
-- Measure rail and final-report navigation intentionally remain seek-only.
+- The prepared MP4 subtitle was redacted independently of the UI root cause; its audio packets and 52.07-second timeline were preserved.
+- No API, metrics, Gemini prompt, or deterministic analysis findings changed.
 
 ---
 

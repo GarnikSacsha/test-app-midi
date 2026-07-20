@@ -32,7 +32,7 @@
       "imageioFfmpeg": "0.6.0",
       "calibration": "152 BPM fixed-grid reference reconstructed from reliable performance detections",
       "inferenceThresholds": "onset=0.30; frame=0.15; frequency=40-1200Hz; reference minimum velocity=18; quarter-beat quantization",
-      "performanceSourceSha256": "e6a0c79f8a1e8e9c2a3ce65ebf19deef520797653d505b8c12ec5b5b73216c8d",
+      "performanceSourceSha256": "afbd9fcf7be6d477f325d050258d94a3b01ae8875d78dc4d6923b888f0df15b9",
       "transcribedMidiSha256": "15119932b269c78408462aecd358763dd5678220eb6ad0174d7157ec6257759b",
       "referenceMidiSha256": "43a0afbffe20dea471a7401cf0226241fe38e1eb62fd723d9fdae7e01bdab5ee"
     }
